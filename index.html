@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Way – ألف ظهور</title>
-<meta name="claude:search" content="نموذج تفاعلي للصفحة الرئيسية لوكالة تسويق رقمي سعودية بخلفية بيضاء. أعمال الوكالة الحقيقية كروت ثلاثية الأبعاد تتجمع في حلقة ثم تتحول مع الاسكرول إلى حلزون للخدمات وحائط مائل للأعمال وكرة من لوجوهات العملاء، مع انحناء وانفصال ألوان مع السرعة. مستوحى من أسلوب premotio بلون تيل.">
+<title>The Way – الطريق إلى النجاح</title>
+<link rel="icon" href="img/logo_dark.png">
+<meta name="claude:search" content="الصفحة الرئيسية التفاعلية لوكالة The Way للحلول الرقمية: أعمال الوكالة ككروت ثلاثية الأبعاد تتحول مع الاسكرول، الخدمات، الأعمال، العملاء، من نحن، الفريق، التواصل.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -50,10 +51,8 @@ header nav a:hover{color:var(--tealD)}
 #mb{display:none;width:44px;height:44px;border-radius:14px;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:20px}
 #mm{position:fixed;inset:0;z-index:29;background:var(--teal);color:#04110f;display:none;padding:110px 28px 40px;overflow:auto}
 #mm a{display:block;font:800 34px/1.55 var(--d)}
-#prog{position:fixed;bottom:24px;left:clamp(20px,4vw,56px);z-index:25;display:flex;gap:6px;font-size:13px;color:var(--mute);align-items:center}
-#prog span{padding:6px 12px;border-radius:99px;border:1px solid var(--line);transition:.4s;background:rgba(255,255,255,.65);backdrop-filter:blur(8px)}
-#prog span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-@media(max-width:900px){header nav,header .mag,#prog{display:none}#mb{display:inline-flex}}
+#prog{position:fixed;top:0;right:0;left:0;height:3px;z-index:31;background:var(--tealD);transform-origin:right;transform:scaleX(0)}
+@media(max-width:900px){header nav,header .mag{display:none}#mb{display:inline-flex}}
 </style>
 <div id="load"><img src="img/logo_dark.png" alt="The Way"><i><b id="lb"></b></i></div>
 <canvas id="gl" aria-label="أعمال ذا واي ككروت ثلاثية الأبعاد تتحول مع الاسكرول"></canvas>
@@ -65,12 +64,13 @@ header nav a:hover{color:var(--tealD)}
 <button id="mb" aria-label="فتح القائمة" aria-expanded="false">≡</button>
 </div></header>
 <nav id="mm" aria-label="القائمة"><a href="#services">خدماتنا</a><a href="#work">أعمالنا</a><a href="#clients">عملاؤنا</a><a href="#about">من نحن</a><a href="#team">فريق النجاح</a><a href="#contact">تواصل معنا</a><p dir="ltr" style="font-size:17px;margin-top:30px">info@theway.sa · +966 57 089 6180</p></nav>
-<div id="prog" aria-hidden="true"><span>الأعمال</span><span>الخدمات</span><span>المعرض</span><span>العملاء</span><span>من نحن</span></div>
+<div id="prog" aria-hidden="true"></div>
 
 <style>
 .sec{position:relative;z-index:2}
 #top{height:100vh;min-height:640px;display:flex;align-items:center;overflow:hidden}
-#top .in{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;text-align:center;margin-top:5vh}
+#top .in{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;text-align:center;margin-top:9vh}
+@media(max-height:720px) and (min-aspect-ratio:9/10){#top .in{margin-top:13vh!important}}
 #top h1{font-size:clamp(56px,min(7.6vw,13vh),136px);letter-spacing:-.045em;position:relative;text-shadow:0 0 30px rgba(243,245,244,.95),0 0 60px rgba(243,245,244,.9)}
 #top .ey{position:relative}
 .hglow{position:absolute;inset:-12vh 0;background:radial-gradient(ellipse 40% 48% at 50% 50%,rgba(243,245,244,.92),rgba(243,245,244,.6) 45%,rgba(243,245,244,0) 72%);pointer-events:none}
@@ -80,13 +80,13 @@ header nav a:hover{color:var(--tealD)}
 .scr i{width:1px;height:42px;background:var(--line);position:relative;overflow:hidden}
 .scr i:after{content:"";position:absolute;inset:0;background:var(--ink);animation:sc 1.8s ease-in-out infinite}
 @keyframes sc{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
-@media(max-width:640px){#top .in{margin-top:-16vh}#top .sub{position:absolute;top:calc(100% + 20vh);inset-inline:0;padding:0 20px}#top h1{font-size:58px;line-height:1.12}#top h1 .t{display:block}#top .sub{bottom:4vh}#top .sub p{font-size:15px;margin-bottom:16px}.scr{display:none}}
+@media(max-width:640px),(max-aspect-ratio:9/10){#top .in{position:static;margin-top:-20vh}#top .sub{position:absolute;bottom:20px;inset-inline:0;padding:0 18px}#top h1{font-size:clamp(54px,15vw,96px);line-height:1.12}#top h1 .t{display:block}#top .sub p{font-size:15px;margin-bottom:14px}#top .sub .mag{padding:13px 18px;font-size:15px}.scr{display:none}.hglow{display:none}}
 </style>
 <main>
 <section class="sec" id="top">
 <div class="in"><div class="hglow" aria-hidden="true"></div><span class="ey" style="justify-content:center">الطريق إلى النجاح</span><h1>نعمل <span class="t">بشغف.</span></h1>
 <div class="sub"><p>الطريق إلى النجاح يبدأ بخطوة واحدة. نحن شركة تعمل بشغف لتحقيق أهداف الشركات في العالم الرقمي، من خلال حلول تسويقية شاملة ومتكاملة.</p>
-<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="mag" href="#contact">ابدأ مشروعك ←</a><a class="mag gh" href="#work">استكشف أعمالنا</a></div></div></div>
+<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="mag" href="#contact">ابدأ مشروعك ←</a><a class="mag gh" href="https://www.youtube.com/watch?v=VhBl3dHT5SY" target="_blank" rel="noopener"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg>الفيديو التعريفي</a></div></div></div>
 <div class="scr"><i></i>انزل</div>
 </section>
 
@@ -104,12 +104,11 @@ header nav a:hover{color:var(--tealD)}
 #svl li.on h3 small{color:var(--tealD)}
 #svl li.on p{max-height:140px;opacity:1;margin-top:10px}
 .pl{background:rgba(243,245,244,.0)}
-@media(max-width:640px){#svs,#wks,#cls{align-items:flex-end;padding-bottom:3vh}#svs .in{grid-template-columns:repeat(1,minmax(0,1fr))}.pl{background:rgba(243,245,244,.9)!important;border-radius:22px;padding:16px}#svs .pl h2{display:none}}
+@media(max-width:640px),(max-aspect-ratio:9/10){#svs,#wks{align-items:flex-end;padding-bottom:14px}#svs .in,#wks .in{grid-template-columns:repeat(1,minmax(0,1fr));gap:0;padding:0 12px}.pl{background:rgba(255,255,255,.96);border-radius:24px;padding:18px;box-shadow:0 -10px 40px rgba(11,15,14,.07)}#svs h2{display:none}#svl li h3{font-size:17px}#svl li.on h3{font-size:22px}#svl li{padding:7px 0}}
 </style>
 <section class="sec" id="services"><div id="svs"><div class="in">
 <div class="pl">
-<span class="ey">خدماتنا</span>
-<h2 class="rv" style="font-size:clamp(32px,min(4.6vw,7.4vh),80px);margin-top:12px">العلامة القوية<br>أساس النجاح.</h2>
+<h2 class="rv" style="font-size:clamp(36px,min(4.6vw,7.4vh),80px);margin-top:12px">خدماتنا.</h2>
 <ul id="svl"></ul>
 </div><div></div>
 </div></div></section>
@@ -118,18 +117,21 @@ header nav a:hover{color:var(--tealD)}
 #work{height:230vh}
 #wks{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding-top:76px;box-sizing:border-box}
 #wks .in{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
-#wks h2{font-size:clamp(52px,min(8vw,13vh),150px);letter-spacing:-.035em}
-.cats{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 30px}
-.cats span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;background:rgba(255,255,255,.7);backdrop-filter:blur(8px)}
-@media(max-width:640px){#wks .in{grid-template-columns:repeat(1,minmax(0,1fr))}#wks h2{font-size:44px}#wks .cats{margin:14px 0}#wks .pl p{display:none}}
+#wks h2{font-size:clamp(34px,min(4.6vw,7.6vh),76px);letter-spacing:-.02em;line-height:1.2}
+.lead{color:#2E3836;margin:18px 0 0;max-width:540px;font-size:clamp(15px,2.1vh,17px)}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:min(24px,2.6vh) 0 min(28px,3vh)}
+.cats button{border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;font-size:14px;background:#fff;transition:background .3s,color .3s,border-color .3s}
+.cats button:hover{border-color:var(--tealD)}
+.cats button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:640px),(max-aspect-ratio:9/10){#wks{align-items:flex-end;padding-bottom:14px}#wks .in{grid-template-columns:repeat(1,minmax(0,1fr));gap:0;padding:0 12px}#wks h2{font-size:26px;margin-top:8px!important}#wks h2 br{display:none}.lead{display:none}.cats{margin:12px 0}.cats button{padding:8px 13px;font-size:13px}#wks .mag{padding:12px 20px}}
 </style>
 <section class="sec" id="work"><div id="wks"><div class="in">
 <div class="pl">
 <span class="ey">أعمالنا</span>
-<h2 class="rv" style="margin-top:16px">ألف<br><span class="t">ظهور.</span></h2>
-<div class="cats"><span>تصميم المواقع</span><span>الهوية البصرية</span><span>الموك أب</span><span>الفعاليات</span><span>تسويق الرعايات</span><span>تصوير المطاعم</span><span>تصوير المجوهرات</span></div>
-<p style="color:var(--mute);margin:0 0 26px">مرّر الماوس على أي كارت لتعرف نوعه، واضغط لتفتحه.</p>
-<a class="mag" href="#contact">اطلب مشروعًا مشابهًا ←</a>
+<h2 class="rv" style="margin-top:16px">نساعدك على صناعة <br><span class="t">علامة قوية.</span></h2>
+<p class="lead">علامة تعكس قيمك وأهدافك، وتغطي كل جوانب العملية التسويقية: تحليل السوق، ودراسة العرض والطلب، وبحث سلوك المستهلك، وصياغة وتنفيذ علامة بارزة قادرة على النمو والتقدم في مجال التسويق والتصميم.</p>
+<div class="cats" role="group" aria-label="تصفية الأعمال"><button type="button" data-c="0" aria-pressed="true">الكل</button><button type="button" data-c="1" aria-pressed="false">الهوية البصرية</button><button type="button" data-c="2" aria-pressed="false">الموك أب</button><button type="button" data-c="3" aria-pressed="false">السوشيال ميديا</button><button type="button" data-c="4" aria-pressed="false">تصوير المطاعم</button><button type="button" data-c="5" aria-pressed="false">تصوير المجوهرات</button><button type="button" data-c="6" aria-pressed="false">الفعاليات</button></div>
+<a class="mag" href="#contact">ابدأ مشروعك ←</a>
 </div><div></div>
 </div></div></section>
 
@@ -143,44 +145,54 @@ header nav a:hover{color:var(--tealD)}
 .mq.r .tr{animation-direction:reverse;animation-duration:52s}
 .mq:hover .tr{animation-play-state:paused}
 .tr span{flex:none;width:clamp(170px,18vw,250px);height:clamp(100px,10vw,136px);border-radius:22px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:22px;box-shadow:0 10px 30px rgba(11,15,14,.05);transition:transform .4s,box-shadow .4s}
-.tr span img{max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1) contrast(1.15);opacity:.92;transition:filter .4s,opacity .4s}
+.tr span img{max-width:100%;max-height:100%;object-fit:contain}
 .tr span:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(11,15,14,.1)}
-.tr span:hover img{filter:none;opacity:1}
+.pt{margin-top:80px;text-align:center}.pt h3{font-size:clamp(24px,2.4vw,36px)}.pt ul{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.pt li{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 10px;font:600 clamp(16px,1.6vw,22px) var(--d)}
+@media(max-width:640px){.pt ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @keyframes mq{to{transform:translateX(-50%)}}
 </style>
 <section class="sec" id="clients">
 <div class="in clh">
-<div><span class="ey">عملاؤنا</span><h2 class="rv" style="font-size:clamp(44px,5.6vw,96px);margin-top:16px">عملاء<br><span class="t">وثقوا بنا.</span></h2></div>
-<div><div class="num" dir="ltr" style="text-align:right"><span id="cn">0</span><span class="t">+</span></div><p>من وزارة الدفاع ووزارة الصحة وبنك الرياض وجامعة الملك سعود، إلى Burger King وDomino’s وزين.</p></div>
+<div><h2 class="rv" style="font-size:clamp(44px,5.6vw,96px);margin-top:16px">عملاؤنا<span class="t">.</span></h2></div>
+<p>من وزارة الدفاع ووزارة الصحة وبنك الرياض وجامعة الملك سعود، إلى Burger King وDomino’s وزين.</p>
 </div>
 <div class="mq" dir="ltr" style="margin-top:64px"><div class="tr" id="mqa"></div></div>
 <div class="mq r" dir="ltr"><div class="tr" id="mqb"></div></div>
+<div class="in pt"><h3 class="rv">شركاء النجاح</h3><ul dir="ltr"><li>WordPress</li><li>Facebook Business</li><li>cPanel &amp; WHM</li><li>name.com</li></ul></div>
 </section>
 
 <style>
 #about{padding:160px 0 120px}
 #about .in{background:rgba(255,255,255,.82);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);border-radius:36px;padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(36px,5vw,72px);box-shadow:0 30px 80px rgba(11,15,14,.06)}
-.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;align-items:end;margin-top:28px}
-.ab .big{font:900 clamp(130px,19vw,320px)/.82 var(--d);letter-spacing:-.05em}
-.ab p{color:#2E3836;font-size:19px;margin:20px 0 0}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.st div{border-top:2px solid var(--ink);padding-top:18px}
+.st b{display:block;font:900 clamp(56px,9vw,150px)/1 var(--d);letter-spacing:-.04em}
+.st>div>span{color:var(--mute);font-size:clamp(14px,1.5vw,19px)}
+.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;margin-top:80px}
+.ab p{color:#2E3836;font-size:18px;margin:18px 0 0}
+.ck{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}.ck li{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:14px;background:var(--bg)}
 .vv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:72px}
 .vv div{background:var(--bg);border-radius:22px;padding:26px;transition:background .4s,color .4s,transform .4s}
 .vv div:hover{background:var(--ink);color:#fff;transform:translateY(-6px)}.vv div:hover p{color:#B9C6C2}.vv div:hover h3{color:var(--teal)}
 .vv h3{font-size:22px}.vv p{color:var(--mute);font-size:15px;margin:10px 0 0;line-height:1.75}
 #team{margin-top:110px}
+@media(max-width:640px){#about .tm{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:36px}
 .tm figure{margin:0}
 .tm img{width:100%;aspect-ratio:1/1.15;object-fit:cover;border-radius:18px;filter:grayscale(1);transition:filter .5s,transform .5s}
 .tm figure:hover img{filter:none;transform:translateY(-8px)}
 .tm b{display:block;margin-top:12px;font-size:15px}.tm span{font-size:13px;color:var(--mute);line-height:1.5;display:block}
-@media(max-width:900px){.ab,.vv{grid-template-columns:repeat(1,minmax(0,1fr));gap:24px}.tm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.ab,.vv{grid-template-columns:repeat(1,minmax(0,1fr));gap:24px}.ab{margin-top:56px;gap:44px}.st{gap:10px}.st b{font-size:clamp(32px,10.5vw,84px)}.tm{grid-template-columns:repeat(3,minmax(0,1fr))}.tm{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="sec" id="about"><div class="in">
 <span class="ey">من نحن</span>
+<div class="st"><div><b dir="ltr" style="text-align:right"><span id="n1">450</span><span class="t">+</span></b><span>مشروع منجز</span></div><div><b dir="ltr" style="text-align:right"><span id="n2">10</span></b><span>سنوات من الخبرة</span></div><div><b dir="ltr" style="text-align:right"><span id="n3">25</span><span class="t">+</span></b><span>جائزة</span></div></div>
 <div class="ab">
-<div class="big" dir="ltr" style="text-align:right"><span class="t">+</span><b id="yrs">0</b></div>
-<div><h3 class="rv" style="font-size:clamp(28px,3vw,46px)">سنوات من الخبرة. شركة رائدة في التسويق الرقمي.</h3>
-<p>نستخدم التسويق العصبي أداةً قوية لتحقيق النجاح من خلال علم النفس والعوامل النفسية وعلم الألوان والأشكال. نستخدم الذكاء الاصطناعي لتحليل البيانات فقط، ونعتمد أساسًا على القدرات البشرية والذهنية والمشاعر لفهم سلوك الجمهور واحتياجاته وتفضيلاته.</p></div>
+<div><h3 class="rv" style="font-size:clamp(28px,3vw,44px)">النجاح يبدأ بخطوة واحدة.</h3>
+<p>نحن شركة متخصصة ملتزمة بتحقيق أهداف الشركات في العالم الرقمي. نستخدم التسويق العصبي أداةً قوية لتحقيق النجاح من خلال علم النفس والعوامل النفسية وعلم الألوان والأشكال. نستخدم الذكاء الاصطناعي لتحليل البيانات فقط، ونعتمد أساسًا على القدرات البشرية والذهنية والمشاعر لفهم سلوك الجمهور واحتياجاته وتفضيلاته.</p></div>
+<div><h3 class="rv" style="font-size:clamp(28px,3vw,44px)">لماذا تختارنا؟</h3>
+<p>الإتقان عملة نادرة، لكننا سعينا لتحقيق الكمال والتميز من خلال فريق من الخبراء ذوي خبرة واسعة في جميع جوانب التسويق الرقمي، وخدمات عالية الجودة تفتح معًا عالمًا من التألق والنجاح.</p>
+<ul class="ck"><li>أفكار جديدة وعصرية</li><li>تنسيق وتقدّم في العمل</li><li>فريق دقيق وودود</li></ul></div>
 </div>
 <div class="vv">
 <div><h3>رؤيتنا</h3><p>أن نكون الشركة الأولى في منطقة الخليج العربي ونصل إلى السوق العالمي، دون التقليل من القدرات العربية.</p></div>
@@ -192,16 +204,18 @@ header nav a:hover{color:var(--tealD)}
 </div></section>
 
 <style>
-#contact{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;text-align:center;padding:16vh 0 30px}
-#contact h2{font-size:clamp(56px,9.4vw,170px);letter-spacing:-.04em}
+#contact{min-height:100vh;display:flex;flex-direction:column;text-align:center;padding:16vh 0 24px}#contact>.in{flex:1;width:100%;display:flex;flex-direction:column}
+#contact h2{font-size:clamp(38px,7.2vw,128px);letter-spacing:-.03em;line-height:1.2}
+.so{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}.so a{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 18px;font-size:14px;min-height:44px;display:inline-flex;align-items:center}.so a:hover{border-color:var(--tealD);color:var(--tealD)}
 .ci{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;align-items:center;justify-content:center}
 .ci a{font:700 clamp(20px,2.2vw,32px) var(--d)}
-.ft{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34vh;padding-top:22px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 </style>
 <section class="sec" id="contact"><div class="in">
-<h2 class="rv">جاهز تبدأ<br><span class="t">خطوتك الأولى؟</span></h2>
+<h2 class="rv">الطريق إلى النجاح<br><span class="t">يبدأ بخطوة.</span></h2>
 <div class="ci"><a class="mag" href="mailto:info@theway.sa" style="font-size:18px;padding:20px 38px">info@theway.sa</a><a href="tel:+966570896180" dir="ltr">+966 57 089 6180</a></div>
-<div class="ft"><img src="img/logo_dark.png" alt="The Way" style="height:34px"><span>الطريق إلى النجاح يبدأ بخطوة واحدة.</span><span>© 2026 ذا واي</span></div>
+<div class="so" dir="ltr"><a href="https://www.linkedin.com/company/the-way-event-management-marketing-solutions/" target="_blank" rel="noopener">LinkedIn</a><a href="https://instagram.com/thewayconnect" target="_blank" rel="noopener">Instagram</a><a href="https://t.snapchat.com/bwOk9nOy" target="_blank" rel="noopener">Snapchat</a><a href="https://www.tiktok.com/@thewayconnect" target="_blank" rel="noopener">TikTok</a></div>
+<div class="ft"><img src="img/logo_dark.png" alt="The Way" style="height:34px"><span>نعمل بشغف.</span><span>© 2026 ذا واي</span></div>
 </div></section>
 </main>
 
@@ -244,8 +258,10 @@ $('#mqa').innerHTML = lrow(clients.slice(0, 10)); $('#mqb').innerHTML = lrow(cli
 $('#tm').innerHTML = team.map(([f, n, r]) => `<figure><img src="img/team_${f}.jpg" alt="${n}" loading="lazy"><b>${n}</b><span>${r}</span></figure>`).join('');
 
 // ---------- three ----------
-const PH = () => innerWidth <= 640;
-const N = PH() ? 30 : 48, NL = clients.length;
+const PH = () => innerWidth <= 640 || innerWidth / innerHeight < .9;
+// half the visible width at z=0, so left-hand scenes stay in the left column on any screen
+const VW = () => 2 * Math.tan(19 * Math.PI / 180) * C.position.z * C.aspect;
+const N = PH() ? 34 : 48, NL = clients.length;
 const BG = new THREE.Color(0xF3F5F4);
 const R = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true });
 R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setClearColor(BG, 1);
@@ -269,63 +285,58 @@ void main(){ vec2 uv = (vUv - .5) * uCover + .5; float s = uShift;
   gl_FragColor = vec4(c, a * uOp); }`;
 const mkMat = (sz) => new THREE.ShaderMaterial({ uniforms: { uTex: { value: null }, uCover: { value: new THREE.Vector2(1, 1) }, uSize: { value: sz }, uShift: { value: 0 }, uDim: { value: 0 }, uReady: { value: 0 }, uBend: { value: 0 }, uOp: { value: 1 }, uStroke: { value: 0 }, uBg: { value: BG } }, vertexShader: vs, fragmentShader: fs, transparent: true, side: THREE.DoubleSide, depthWrite: true });
 const loader = new THREE.TextureLoader();
-const cards = [], logos = [];
+const cards = [];
 let loaded = 0;
 const coverTo = (U, t, a) => { const r = t.image.width / t.image.height; U.uCover.value.set(a > r ? 1 : a / r, a > r ? r / a : 1); };
 for (let i = 0; i < N; i++) {
   const f = files[i % files.length], m = new THREE.Mesh(geo, mkMat(new THREE.Vector2(1, 1.3)));
-  m.userData = { i, f, c: cat(+f), hov: 0, hl: 0, rnd: [Math.random(), Math.random(), Math.random(), Math.random()] };
+  m.userData = { i, f, c: cat(+f), hov: 0, sv: null, rnd: [Math.random(), Math.random(), Math.random(), Math.random()] };
   S.add(m); cards.push(m);
   loader.load(`img/${f}.webp`, (t) => { const U = m.material.uniforms; U.uTex.value = t; coverTo(U, t, 1 / 1.3); gsap.to(U.uReady, { value: 1, duration: 1 }); loaded++; });
 }
-for (let i = 0; i < 0; i++) {
-  const m = new THREE.Mesh(geoL, mkMat(new THREE.Vector2(1, 1)));
-  m.userData = { i, logo: true, hov: 0 }; m.material.uniforms.uOp.value = 0; m.material.uniforms.uStroke.value = 1; m.material.side = THREE.FrontSide; m.visible = false;
-  S.add(m); logos.push(m);
-  loader.load(`img/g${clients[i][0]}.jpg`, (t) => { const U = m.material.uniforms; U.uTex.value = t; U.uReady.value = 1; });
-}
-
 // formations: position, rotation, scale, dim for card i at time t
 const e = new THREE.Euler(), q = new THREE.Quaternion(), tilt = new THREE.Quaternion(), mx4 = new THREE.Matrix4(), UP = new THREE.Vector3(0, 1, 0), O = new THREE.Vector3();
-const out = () => ({ p: new THREE.Vector3(), q: new THREE.Quaternion(), s: 1, d: 0 });
-let svcRot = 0, svcHL = services[0][2];
+const out = () => ({ p: new THREE.Vector3(), q: new THREE.Quaternion(), s: 1, d: 0, o: 1 });
+let svcHL = services[0][2], wallF = 0;
+const uniq = (i) => i < files.length;
+// services: the active service's work arranges itself into a tidy grid; everything else steps back
+const svcTarget = (i, t, o) => {
+  const ph = PH(), list = cards.filter((m) => uniq(m.userData.i) && svcHL.includes(m.userData.c)).slice(0, ph ? 6 : 9), r = list.indexOf(cards[i]);
+  if (r < 0) { const h = cards[i].userData.rnd; o.p.set((ph ? 0 : -VW() / 4) + (h[0] - .5) * 6, (ph ? 1.4 : 0) + (h[1] - .5) * 4, -7 - h[2] * 4); o.q.setFromEuler(e.set(0, (h[3] - .5) * 1.4, 0)); o.s = .5; o.o = 0; o.d = 1; return; }
+  const cols = 3, rows = Math.ceil(list.length / cols), row = Math.floor(r / cols), inRow = Math.min(cols, list.length - row * cols), col = r % cols;
+  const s = ph ? .8 : Math.min(1.28, VW() * .46 / 4.6), dx = s * 1.13, dy = s * 1.45;
+  o.p.set((ph ? 0 : -VW() / 4) + ((inRow - 1) / 2 - col) * dx, (ph ? 1.45 : -.2) + ((rows - 1) / 2 - row) * dy + Math.sin(t * .8 + r) * .04, (col - 1) * -.12);
+  o.q.setFromEuler(e.set(0, ph ? 0 : .16, 0)); o.s = s; o.o = 1; o.d = 0; };
 const F = [
   (i, t, o) => { // 0 ring
-    const a = i / N * Math.PI * 2 + t * .14, r = PH() ? 2.05 : 4.4;
+    const ph = PH(), a = i / N * Math.PI * 2 + t * .14, r = ph ? 2.05 : 4.05;
     o.p.set(Math.sin(a) * r, Math.sin(a * 3 + t) * .08, Math.cos(a) * r);
-    tilt.setFromEuler(e.set(PH() ? .62 : .6, 0, -.05)); o.p.applyQuaternion(tilt); o.p.y += PH() ? .35 : -.05;
-    o.q.setFromEuler(e.set(0, a, 0)).premultiply(tilt); o.s = PH() ? .62 : .82; o.d = 0; },
-  (i, t, o) => { // 1 helix
-    const a = i * .52 + t * .06 + svcRot, r = PH() ? 1.9 : 2.5;
-    o.p.set(Math.sin(a) * r + (PH() ? 0 : -2.7), (i - N / 2) * (PH() ? .11 : .16) + (PH() ? 2.3 : 0), Math.cos(a) * r);
-    tilt.setFromEuler(e.set(.1, 0, .18)); o.p.applyQuaternion(tilt);
-    o.q.setFromEuler(e.set(0, a, 0)).premultiply(tilt); o.s = svcHL.includes(cards[i].userData.c) ? .9 : .74; o.d = svcHL.includes(cards[i].userData.c) ? 0 : .7; },
-  (i, t, o) => { // 2 tilted wall
-    const cols = PH() ? 5 : 8, col = i % cols, row = Math.floor(i / cols), rows = Math.ceil(N / cols);
-    o.p.set((col - (cols - 1) / 2) * 1.34, (row - (rows - 1) / 2) * 1.64, Math.sin(col * .7 + row * .5 + t * 1.1) * .14);
-    tilt.setFromEuler(e.set(-.62, .42, .32)); o.p.applyQuaternion(tilt); o.p.x += PH() ? 0 : -3.2; o.p.y += PH() ? 2.2 : 0; o.p.z -= 1;
-    o.q.copy(tilt); o.s = PH() ? .85 : 1.1; o.d = 0; },
-  (i, t, o) => { // 3 the work drifts far back behind the client logos
-    const r = cards[i].userData.rnd;
-    o.p.set((r[1] - .5) * 22, (r[0] - .5) * 12 + Math.sin(t * .25 + r[3] * 9) * .3, -14 - r[2] * 8);
-    o.q.setFromEuler(e.set((r[0] - .5) * .8, (r[2] - .5) * 1.2 + t * .04, (r[3] - .5) * .6)); o.s = .8; o.d = .75; },
-  (i, t, o) => { // 4 cloud behind the about panel
-    const r = cards[i].userData.rnd;
-    o.p.set((r[0] - .5) * 16, (r[1] - .5) * 9 + Math.sin(t * .3 + r[2] * 9) * .3, -4 - r[2] * 9);
-    o.q.setFromEuler(e.set((r[3] - .5) * 1.2, (r[0] - .5) * 1.6 + t * .05, (r[1] - .5) * .8)); o.s = .9; o.d = .35; },
+    tilt.setFromEuler(e.set(ph ? .78 : .6, 0, -.05)); o.p.applyQuaternion(tilt); o.p.y += cy0();
+    o.q.setFromEuler(e.set(0, a, 0)).premultiply(tilt); o.s = ph ? .58 : .8; o.d = 0; o.o = 1; },
+  (i, t, o) => { // 1 services grid
+    const v = cards[i].userData.sv; o.p.copy(v.p); o.q.copy(v.q); o.s = v.s; o.d = v.d; o.o = v.o; },
+  (i, t, o) => { // 2 the work wall
+    const ph = PH(), on = !wallF || cards[i].userData.c === wallF;
+    const list = cards.filter((m) => uniq(m.userData.i) && (!wallF || m.userData.c === wallF)), r = list.indexOf(cards[i]);
+    if (r < 0) { const h = cards[i].userData.rnd; o.p.set((ph ? 0 : -VW() / 4) + (h[0] - .5) * 5, (h[1] - .5) * 6, -8); o.q.identity(); o.s = .4; o.o = 0; o.d = 1; return; }
+    const cols = wallF ? 3 : 7, rows = Math.ceil(list.length / cols), row = Math.floor(r / cols), col = r % cols;
+    const inRow = Math.min(cols, list.length - row * cols);
+    const s = wallF ? (ph ? Math.min(.9, VW() * .18) : Math.min(1.35, VW() * .46 / 4.6)) : (ph ? Math.min(.56, VW() * .113) : Math.min(.8, VW() * .47 / 8));
+    o.p.set(((inRow - 1) / 2 - col) * s * 1.14, ((rows - 1) / 2 - row) * s * 1.46 + Math.sin(col * .7 + row * .5 + t * 1.1) * .03, 0);
+    tilt.setFromEuler(e.set(wallF ? 0 : -.1, ph ? 0 : .2, 0)); o.p.applyQuaternion(tilt); o.p.x += ph ? 0 : -VW() / 4; o.p.y += ph ? (innerWidth > 640 ? 1 : 1.45) : -.2;
+    o.q.copy(tilt); o.s = s; o.d = 0; o.o = 1; },
+  (i, t, o) => { // 3 clients: the work clears the stage
+    const a = i / N * Math.PI * 2; o.p.set(Math.cos(a) * 14, Math.sin(a) * 9, -4); o.q.setFromEuler(e.set(0, a, 0)); o.s = .7; o.d = 0; o.o = 0; },
+  (i, t, o) => { // 4 about: clean page
+    const a = i / N * Math.PI * 2; o.p.set(Math.cos(a) * 12, -9, -3); o.q.setFromEuler(e.set(-.6, 0, 0)); o.s = .7; o.d = 0; o.o = 0; },
   (i, t, o) => { // 5 a curved strip streaming under the call to action
-    const sp = PH() ? .78 : 1.12, W = N * sp, x = ((i * sp + t * .45) % W + W) % W - W / 2;
-    o.p.set(x, (PH() ? -2.2 : -2.05) + x * x * .022, -.6 - x * x * .045);
-    o.q.setFromEuler(e.set(-.08, -x * .055, 0)); o.s = PH() ? .62 : .95; o.d = 0; }
+    const ph = PH(), sp = ph ? .7 : 1.05, W = N * sp, x = ((i * sp + t * .45) % W + W) % W - W / 2;
+    o.p.set(x, (ph ? -2.75 : -2.45) + x * x * .02, -.6 - x * x * .045);
+    o.q.setFromEuler(e.set(-.08, -x * .055, 0)); o.s = ph ? .56 : .86; o.d = 0; o.o = 1; }
 ];
 // intro: the ring blooms out from its own centre; every card already faces the way it will in the ring, so nothing flips
-const cy0 = () => (PH() ? .35 : -.05);
-const SCAT = (i, o) => { F[0](i, time - 1.6, o); o.p.set(o.p.x * .06, cy0() + (o.p.y - cy0()) * .06, o.p.z * .06); o.s *= .35; o.d = 0; };
-// logo globe
-const globe = (i, t, o) => { const k = i + .5, ph = Math.acos(1 - 2 * k / NL), th = Math.PI * (1 + Math.sqrt(5)) * k + t * .22, r = PH() ? 2 : 2.75;
-  o.p.set(Math.cos(th) * Math.sin(ph) * r, Math.cos(ph) * r, Math.sin(th) * Math.sin(ph) * r);
-  mx4.lookAt(o.p, O, UP); o.q.setFromRotationMatrix(mx4); o.p.x += PH() ? 0 : -3.2; o.p.y += PH() ? 2.4 : 0; o.s = PH() ? .7 : 1.15; };
-
+const cy0 = () => (PH() ? .9 : innerHeight < 720 ? .24 : .02);
+const SCAT = (i, o) => { F[0](i, time - 1.6, o); o.p.set(o.p.x * .06, cy0() + (o.p.y - cy0()) * .06, o.p.z * .06); o.s *= .35; o.d = 0; o.o = 1; };
 const A = out(), B = out(), G = out();
 let f = 0, fT = 0, fPrev = 0, vel = 0, mx = innerWidth / 2, my = innerHeight / 2, hover = null, intro = RM ? 1 : 0;
 const resize = () => { R.setSize(innerWidth, innerHeight, false); C.aspect = innerWidth / innerHeight; C.position.z = PH() ? 11 : 11 * Math.max(1, Math.pow(1.55 / C.aspect, .75)); C.updateProjectionMatrix(); };
@@ -334,7 +345,8 @@ const ray = new THREE.Raycaster(), nd = new THREE.Vector2(), tip = $('#tip'), cu
 const tx = gsap.quickTo(tip, 'x', { duration: .3 }), ty = gsap.quickTo(tip, 'y', { duration: .3 });
 const ease = (x) => x * x * (3 - 2 * x);
 const names = [];
-let time = 0;
+let time = 0, overUI = false;
+const pick = (x, y) => { if (!(Math.abs(f - 2) < .3 || Math.abs(f - 1) < .3 || f < .2 || f > 4.7)) return null; nd.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(nd, C); const h = ray.intersectObjects(cards.filter((m) => m.visible && m.material.uniforms.uOp.value > .6))[0]; return h ? h.object : null; };
 const tick = (_, dtm) => {
   const dt = Math.min(dtm / 1000, .05); time += RM ? 0 : dt;
   f += (fT - f) * Math.min(1, dt * 4.5);
@@ -343,79 +355,79 @@ const tick = (_, dtm) => {
   C.position.x += (((mx / innerWidth) - .5) * -.9 - C.position.x) * .05;
   C.position.y += (((my / innerHeight) - .5) * .6 - C.position.y) * .05;
   C.lookAt(0, 0, 0);
-  const sp = Math.min(1, Math.abs(vel) * .35);
+  const sp = Math.min(1, Math.abs(vel) * .35), ks = Math.min(1, dt * 6);
+  for (const m of cards) { const v = m.userData.sv || (m.userData.sv = out()), first = !v.set; svcTarget(m.userData.i, time, G); const a = first ? 1 : ks;
+    v.p.lerp(G.p, a); v.q.slerp(G.q, a); v.s += (G.s - v.s) * a; v.o += (G.o - v.o) * a; v.d += (G.d - v.d) * a; v.set = true; }
   for (const m of cards) {
-    const i = m.userData.i, d = (i / N) * .38, tt = ease(Math.min(1, Math.max(0, (lt - d) / .62)));
+    const i = m.userData.i, d = (i / N) * .3, tt = ease(Math.min(1, Math.max(0, (lt - d) / .7)));
     F[k](i, time, A); F[k + 1](i, time, B);
-    m.position.lerpVectors(A.p, B.p, tt); m.quaternion.slerpQuaternions(A.q, B.q, tt);
-    let s = A.s + (B.s - A.s) * tt, dim = A.d + (B.d - A.d) * tt;
-    if (intro < 1) { const it = ease(Math.min(1, Math.max(0, (intro - (i / N) * .55) / .45))); SCAT(i, G); m.position.lerpVectors(G.p, m.position, it); m.quaternion.slerpQuaternions(G.q, m.quaternion, it); s = G.s + (s - G.s) * it; }
+    let s = A.s + (B.s - A.s) * tt, dim = A.d + (B.d - A.d) * tt, op = A.o + (B.o - A.o) * tt;
+    const tp = A.p.lerp(B.p, tt), tq = A.q.slerp(B.q, tt);
+    // ease toward the target so filtering rearranges smoothly
+    const w = m.userData.w || (m.userData.w = { p: tp.clone(), q: tq.clone(), s, o: op });
+    const a = Math.abs(fT - f) > .01 || intro < 1 || k === 4 || f < .05 ? 1 : Math.min(1, dt * 9);
+    w.p.lerp(tp, a); w.q.slerp(tq, a); w.s += (s - w.s) * a; w.o += (op - w.o) * a;
+    m.position.copy(w.p); m.quaternion.copy(w.q); s = w.s;
+    if (intro < 1) { const it = ease(Math.min(1, Math.max(0, (intro - (i / N) * .55) / .45))); SCAT(i, G); m.position.lerpVectors(G.p, w.p, it); m.quaternion.slerpQuaternions(G.q, w.q, it); s = G.s + (w.s - G.s) * it; }
     m.userData.hov += ((m === hover ? 1 : 0) - m.userData.hov) * .15;
-    m.scale.setScalar(s * (1 + m.userData.hov * .18));
+    m.scale.setScalar(s * (1 + m.userData.hov * .12));
+    m.visible = w.o > .02;
     const U = m.material.uniforms;
-    U.uShift.value = sp * .012 * (.5 + m.userData.rnd[0]); U.uBend.value = sp * .3 * (m.userData.rnd[1] > .5 ? 1 : -1);
+    U.uOp.value = w.o;
+    U.uShift.value = sp * .008 * (.5 + m.userData.rnd[0]); U.uBend.value = sp * .2 * (m.userData.rnd[1] > .5 ? 1 : -1);
     U.uDim.value += (dim - U.uDim.value) * .12;
   }
-  const lv = 0;
-  for (const m of logos) {
-    globe(m.userData.i, time, G);
-    m.visible = lv > .01; m.position.copy(G.p); m.position.z -= (1 - lv) * 6; m.quaternion.copy(G.q);
-    m.userData.hov += ((m === hover ? 1 : 0) - m.userData.hov) * .15;
-    m.scale.setScalar(G.s * (.6 + lv * .4) * (1 + m.userData.hov * .25)); m.material.uniforms.uOp.value = lv;
-  }
-  // picking: cards on the wall and in the hero ring, logos on the globe
-  let pool = null;
-  if (Math.abs(f - 2) < .3 || f < .2 || f > 4.7) pool = cards;
-  if (pool && document.body.classList.contains('mouse')) { nd.set(mx / innerWidth * 2 - 1, -(my / innerHeight) * 2 + 1); ray.setFromCamera(nd, C); const h = ray.intersectObjects(pool)[0]; hover = h ? h.object : null; } else hover = null;
+  // picking
+  if (document.body.classList.contains('mouse') && !overUI && !$('#lb2').classList.contains('on')) hover = pick(mx, my); else hover = null;
   tip.style.opacity = hover ? 1 : 0; curEl.classList.toggle('on', !!hover);
-  if (hover) tip.textContent = hover.userData.logo ? clients[hover.userData.i][1] : CAT[hover.userData.c] + ' · اضغط للفتح';
+  if (hover) tip.textContent = CAT[hover.userData.c] + ' · اضغط للفتح';
   R.render(S, C);
 };
 gsap.ticker.add(tick);
 
 // ---------- cursor + clicks ----------
 const cx = gsap.quickTo(curEl, 'x', { duration: .2 }), cy = gsap.quickTo(curEl, 'y', { duration: .2 });
-addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') document.body.classList.add('mouse'); mx = e.clientX; my = e.clientY; cx(mx); cy(my); tx(mx); ty(my); });
-addEventListener('click', (e) => { if (!hover || hover.userData.logo || e.target.closest('a,button,#lb2')) return; const d = hover.userData; $('#lbi').src = `img/${d.f}.webp`; $('#lbi').alt = CAT[d.c]; $('#lbt').textContent = CAT[d.c]; $('#lb2').classList.add('on'); gsap.fromTo('#lbi', { scale: .7, opacity: 0 }, { scale: 1, opacity: 1, duration: .6, ease: 'expo.out' }); setTimeout(() => $('#lbx').focus(), 50); });
-const closeLb = () => $('#lb2').classList.remove('on');
+addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') document.body.classList.add('mouse'); overUI = !!e.target.closest('a,button,header,.pl,#lb2,#mm,.sub'); mx = e.clientX; my = e.clientY; cx(mx); cy(my); tx(mx); ty(my); });
+let lastFocus = null;
+addEventListener('click', (e) => { if (e.target.closest('a,button,header,.pl,#lb2,#mm,.sub,.tm,.vv,.st,.ab')) return; const h = pick(e.clientX, e.clientY); if (!h) return; const d = h.userData;
+  $('#lbi').src = `img/${d.f}.webp`; $('#lbi').alt = CAT[d.c]; $('#lbt').textContent = CAT[d.c]; lastFocus = document.activeElement; $('#lb2').classList.add('on'); lenis && lenis.stop(); gsap.fromTo('#lbi', { scale: .7, opacity: 0 }, { scale: 1, opacity: 1, duration: .6, ease: 'expo.out' }); setTimeout(() => $('#lbx').focus(), 50); });
+const closeLb = () => { if (!$('#lb2').classList.contains('on')) return; $('#lb2').classList.remove('on'); lenis && lenis.start(); lastFocus && lastFocus.focus && lastFocus.focus(); };
 $('#lbx').addEventListener('click', closeLb); $('#lb2').addEventListener('click', (e) => { if (e.target.id === 'lb2') closeLb(); });
+$$('.cats button').forEach((b) => b.addEventListener('click', () => { wallF = +b.dataset.c; $$('.cats button').forEach((x) => x.setAttribute('aria-pressed', x === b)); }));
 
 // ---------- scroll ----------
 let lenis = null;
 if (!RM) { lenis = new Lenis({ lerp: .08 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000)); }
 const mm = $('#mm'), mb = $('#mb');
-const toggleMenu = (on) => { mm.style.display = on ? 'block' : 'none'; mb.setAttribute('aria-expanded', on); mb.textContent = on ? '×' : '≡'; if (on) gsap.fromTo('#mm a', { y: 30, opacity: 0 }, { y: 0, opacity: 1, stagger: .05, duration: .6 }); };
+const toggleMenu = (on) => { if (lenis) on ? lenis.stop() : lenis.start(); mm.style.display = on ? 'block' : 'none'; mb.setAttribute('aria-expanded', on); mb.textContent = on ? '×' : '≡'; if (on) gsap.fromTo('#mm a', { y: 30, opacity: 0 }, { y: 0, opacity: 1, stagger: .05, duration: .6 }); };
 mb.addEventListener('click', () => toggleMenu(mm.style.display !== 'block'));
 addEventListener('keydown', (e) => { if (e.key === 'Escape') { toggleMenu(false); closeLb(); } });
 $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { const el = $(a.getAttribute('href')); if (!el) return; e.preventDefault(); toggleMenu(false); lenis ? lenis.scrollTo(el, { duration: 1.8 }) : el.scrollIntoView(); }));
 
 const secs = ['#services', '#work', '#clients', '#about', '#contact'];
 secs.forEach((s, i) => ScrollTrigger.create({ trigger: s, start: 'top 85%', end: i < 2 ? 'top 5%' : 'top 25%', onUpdate: (st) => { fT = i + st.progress; }, onLeaveBack: () => { fT = i; } }));
-const pills = $$('#prog span');
-gsap.ticker.add(() => { const r = Math.min(4, Math.round(f)); pills.forEach((p, i) => p.classList.toggle('on', i === r)); });
+ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (s) => { $('#prog').style.transform = `scaleX(${s.progress})`; } });
 
 const lis = $$('#svl li');
-let svcTarget = 0;
 ScrollTrigger.create({ trigger: '#services', start: 'top top', end: 'bottom bottom', onUpdate: (s) => {
   const k = Math.min(services.length - 1, Math.floor(s.progress * services.length));
   lis.forEach((l, i) => l.classList.toggle('on', i === k)); svcHL = services[k][2];
-  svcTarget = -s.progress * Math.PI * 2.2;
 } });
-gsap.ticker.add(() => { svcRot += (svcTarget - svcRot) * .06; });
 
 const count = (el, n) => { const o = { v: 0 }; ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => gsap.to(o, { v: n, duration: RM ? .01 : 2, ease: 'power3.out', onUpdate: () => el.textContent = Math.round(o.v) }) }); };
-count($('#cn'), 40); count($('#yrs'), 8);
+count($('#n1'), 450); count($('#n2'), 10); count($('#n3'), 25);
 if (!RM) {
-  $$('.rv').forEach((h) => gsap.from(h, { clipPath: 'inset(0 0 100% 0)', y: 40, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } }));
+  $$('.rv').forEach((h) => gsap.from(h, { opacity: 0, y: 40, duration: 1.1, ease: 'expo.out', clearProps: 'opacity,transform', scrollTrigger: { trigger: h, start: 'top 92%' } }));
   gsap.from('.mq', { x: (i) => i ? -120 : 120, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.mq', start: 'top 90%' } });
-  gsap.from('.vv div, .tm figure', { y: 50, opacity: 0, stagger: .05, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '.vv', start: 'top 88%' } });
+  gsap.from('.vv div', { y: 50, opacity: 0, stagger: .05, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '.vv', start: 'top 92%' } });
+  gsap.from('.tm figure', { y: 40, opacity: 0, stagger: .06, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '.tm', start: 'top 92%' } });
   gsap.from('#about .in', { y: 120, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '#about', start: 'top 85%' } });
 }
 
 // ---------- loader + intro ----------
 // Everything waits until the page is really on screen and painting, so nothing jumps to its end state
 // when the frame was hidden while loading.
-if (!RM) { gsap.set('#top h1, #top .ey', { yPercent: 60, clipPath: 'inset(0 0 100% 0)' }); gsap.set('#top .sub, header .bar, #prog', { y: 30, opacity: 0 }); }
+if (!RM) { gsap.set('#top h1, #top .ey', { y: 50, opacity: 0 }); gsap.set('#top .sub, header .bar', { y: 30, opacity: 0 }); }
 const whenVisible = () => new Promise((res) => { const go = () => requestAnimationFrame(() => requestAnimationFrame(res)); if (document.visibilityState === 'visible') go(); else document.addEventListener('visibilitychange', function h() { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', h); go(); } }); });
 const texturesReady = () => new Promise((res) => { const t0 = performance.now(); const chk = () => (loaded >= N || performance.now() - t0 > 6000) ? res() : setTimeout(chk, 80); chk(); });
 const lbar = $('#lb');
@@ -426,9 +438,9 @@ whenVisible().then(texturesReady).then(whenVisible).then(() => {
   const tl = gsap.timeline();
   tl.to('#load', { opacity: 0, duration: .6, ease: 'power2.out', onComplete: () => $('#load').remove() })
     .to({ v: 0 }, { v: 1, duration: 3, ease: 'power3.inOut', onUpdate: function () { intro = this.targets()[0].v; } }, .1)
-    .to('#top .ey', { yPercent: 0, clipPath: 'inset(0 0 0% 0)', duration: 1.2, ease: 'expo.out' }, 1.3)
-    .to('#top h1', { yPercent: 0, clipPath: 'inset(0 0 0% 0)', duration: 1.4, ease: 'expo.out' }, 1.45)
-    .to('#top .sub, header .bar, #prog', { y: 0, opacity: 1, stagger: .12, duration: 1, ease: 'power3.out' }, 1.9);
+    .to('#top .ey', { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out' }, 1.3)
+    .to('#top h1', { y: 0, opacity: 1, duration: 1.4, ease: 'expo.out' }, 1.45)
+    .to('#top .sub, header .bar', { y: 0, opacity: 1, stagger: .12, duration: 1, ease: 'power3.out' }, 1.9);
 });
 addEventListener('load', () => ScrollTrigger.refresh());
 }
