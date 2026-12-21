@@ -318,7 +318,9 @@ const F = [
     o.p.set(x, (PH() ? -2.2 : -2.05) + x * x * .022, -.6 - x * x * .045);
     o.q.setFromEuler(e.set(-.08, -x * .055, 0)); o.s = PH() ? .62 : .95; o.d = 0; }
 ];
-const SCAT = (i, o) => { o.p.set(0, PH() ? .35 : -.05, -1 - i * .015); o.q.setFromEuler(e.set(0, 0, (i / N - .5) * .5)); o.s = PH() ? .6 : .9; o.d = 0; };
+// intro: the ring blooms out from its own centre; every card already faces the way it will in the ring, so nothing flips
+const cy0 = () => (PH() ? .35 : -.05);
+const SCAT = (i, o) => { F[0](i, time - 1.6, o); o.p.set(o.p.x * .06, cy0() + (o.p.y - cy0()) * .06, o.p.z * .06); o.s *= .35; o.d = 0; };
 // logo globe
 const globe = (i, t, o) => { const k = i + .5, ph = Math.acos(1 - 2 * k / NL), th = Math.PI * (1 + Math.sqrt(5)) * k + t * .22, r = PH() ? 2 : 2.75;
   o.p.set(Math.cos(th) * Math.sin(ph) * r, Math.cos(ph) * r, Math.sin(th) * Math.sin(ph) * r);
@@ -415,7 +417,7 @@ if (!RM) {
 // when the frame was hidden while loading.
 if (!RM) { gsap.set('#top h1, #top .ey', { yPercent: 60, clipPath: 'inset(0 0 100% 0)' }); gsap.set('#top .sub, header .bar, #prog', { y: 30, opacity: 0 }); }
 const whenVisible = () => new Promise((res) => { const go = () => requestAnimationFrame(() => requestAnimationFrame(res)); if (document.visibilityState === 'visible') go(); else document.addEventListener('visibilitychange', function h() { if (document.visibilityState === 'visible') { document.removeEventListener('visibilitychange', h); go(); } }); });
-const texturesReady = () => new Promise((res) => { const t0 = performance.now(); const chk = () => (loaded >= N * .85 || performance.now() - t0 > 4000) ? res() : setTimeout(chk, 80); chk(); });
+const texturesReady = () => new Promise((res) => { const t0 = performance.now(); const chk = () => (loaded >= N || performance.now() - t0 > 6000) ? res() : setTimeout(chk, 80); chk(); });
 const lbar = $('#lb');
 const barT = gsap.ticker.add(() => { lbar.style.transform = `scaleX(${Math.min(1, .08 + loaded / N * .92)})`; });
 whenVisible().then(texturesReady).then(whenVisible).then(() => {
