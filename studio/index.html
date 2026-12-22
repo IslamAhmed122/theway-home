@@ -27,12 +27,13 @@ nav ul{display:flex;gap:40px;list-style:none;font-size:13.5px;color:#B9C8C4}nav 
 #load{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center}
 #load svg{position:absolute;width:min(440px,76vw)}#load b{font:300 clamp(64px,10vw,110px)/1 Alexandria,system-ui,sans-serif;direction:ltr}
 /* hero */
-#hero{height:720vh;position:relative}
+#flash{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 46%,#E6FFF8,#4FE3C8 26%,rgba(19,181,160,.45) 55%,transparent 80%)}
+#hero{height:830vh;position:relative}
 #beh .mq{flex:none}
 #beh{justify-content:flex-start;position:absolute;inset:0;display:flex;align-items:center;direction:ltr;opacity:0;pointer-events:none}
 #beh .mq{font-size:clamp(100px,17vw,320px);font-weight:600;line-height:1.1;letter-spacing:-.03em;text-transform:uppercase;position:relative}#beh .mq span{padding:0 .13em;color:#5C6663;transition:color .35s}#beh .mq span.on{color:#E6EDEB}
 #glow{position:absolute;left:50%;top:50%;width:var(--gw,400px);height:var(--gh,240px);margin:calc(var(--gh,240px) / -2) 0 0 calc(var(--gw,400px) / -2);border-radius:999px;box-shadow:0 30px 140px 20px rgba(19,181,160,.5),inset 0 0 44px 2px rgba(214,255,246,.45);opacity:0;z-index:4;pointer-events:none}
-#after{position:relative;z-index:6;margin-top:-75vh;padding-top:0}
+#after{position:relative;padding-top:40px}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #wall{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);z-index:2;position:absolute;inset:0;direction:ltr;opacity:0;--pw:min(27vw, calc((100svh - 2 * var(--g) - 56px) / 1.77));--ph:calc(var(--pw) * .59);--g:clamp(14px,2.2vw,34px)}
 .row{position:absolute;left:50%;top:calc(50% - var(--ph) / 2);display:flex;gap:var(--g);width:max-content;transform:translateX(-50%);will-change:transform}
@@ -46,7 +47,7 @@ nav ul{display:flex;gap:40px;list-style:none;font-size:13.5px;color:#B9C8C4}nav 
 .note{font-size:13px;line-height:2.1;color:#CFE0DC;max-width:290px}
 .note.a{right:clamp(18px,4.5vw,64px);top:120px}.note.b{left:clamp(18px,4.5vw,64px);top:120px;text-align:left}
 #h1{inset-inline:0;bottom:clamp(24px,6vh,60px);text-align:center;padding:0 16px;text-shadow:0 4px 40px rgba(0,0,0,.6)}
-#h1 h1{font-size:clamp(36px,6vw,92px);font-weight:900;line-height:1.12;letter-spacing:-.02em}
+#h1 h1{font-size:clamp(34px,4.1vw,68px);font-weight:900;line-height:1.12;letter-spacing:-.02em}
 #h1 h1 em{font-style:normal;color:var(--aqua);display:inline-block}
 #h1 p{font-size:clamp(14px,1.3vw,18px);color:#BFD0CC;line-height:1.9;max-width:46em;margin:6px auto 18px}
 #h1 .row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;text-shadow:none}
@@ -136,7 +137,7 @@ footer{padding:80px 0 30px;border-top:1px solid var(--line);background:radial-gr
  .lg{width:170px;height:88px}
 }
 @media(prefers-reduced-motion:reduce){
- #beh,#glow{display:none}#after{margin-top:0}#hero,#team{height:auto}.pin{position:relative}#team .pin{height:auto;padding:80px 0}#trk{width:auto;overflow:auto}
+ #beh,#glow,#flash{display:none}#hero,#team{height:auto}.pin{position:relative}#team .pin{height:auto;padding:80px 0}#trk{width:auto;overflow:auto}
  .lrow{animation:none;flex-wrap:wrap;width:auto;transform:none}#why li{opacity:1}
 }
 </style>
@@ -150,6 +151,7 @@ footer{padding:80px 0 30px;border-top:1px solid var(--line);background:radial-gr
  <div id="beh"><div class="mq" id="mq"></div></div>
  <div id="wall" aria-hidden="true"></div>
  <div id="glow" aria-hidden="true"></div>
+ <div id="flash" aria-hidden="true"></div>
  <div id="star"><canvas id="gl" aria-hidden="true"></canvas><div id="brand"><span>THE WAY</span></div></div>
  <div class="note n a">The Way Digital Solutions<br>Complete, integrated marketing solutions</div>
  <div class="note n b">Identity · Websites · Apps<br>Digital marketing · Events</div>
@@ -217,7 +219,7 @@ $('#form').addEventListener('submit', (e) => { e.preventDefault(); const d = new
 $$('.card').forEach((c) => c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); }));
 
 // ---- 3D mark: the folded W of the logo ----
-let R = null, S, C, mark, shards = [], mx = 0, my = 0, A = 0, intro = RM ? 1 : 0;
+let R = null, S, C, mark, gate, rings = [], halo, G = 0, shards = [], mx = 0, my = 0, A = 0, intro = RM ? 1 : 0;
 try {
   R = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true });
   R.setPixelRatio(Math.min(devicePixelRatio, 1.75));
@@ -242,6 +244,25 @@ try {
     m.userData = { r, t, y: ((i * 61 % 100) / 100 - .5) * 6, s: .35 + (i * 17 % 100) / 100 };
     m.scale.set(m.userData.s * .6, m.userData.s * 1.6, m.userData.s * .6); S.add(m); shards.push(m);
   }
+  // the portal: a lit doorway and a tunnel of fainter ones, with the mark waiting at the far end
+  gate = new THREE.Group(); S.add(gate);
+  const door = (w, h) => { const c = new THREE.CurvePath(), V = (x, y) => new THREE.Vector3(x, y, 0), r = w / 2, top = h / 2 - r;
+    c.add(new THREE.LineCurve3(V(-r, -h / 2), V(-r, top)));
+    for (let i = 0; i < 24; i++) { const a = Math.PI - i / 24 * Math.PI, b = Math.PI - (i + 1) / 24 * Math.PI; c.add(new THREE.LineCurve3(V(Math.cos(a) * r, top + Math.sin(a) * r), V(Math.cos(b) * r, top + Math.sin(b) * r))); }
+    c.add(new THREE.LineCurve3(V(r, top), V(r, -h / 2))); return c; };
+  const path = door(2.7, 3.4);
+  const geo = [[.028, 1, 0xd9fff5], [.085, .34, 0x4fe3c8], [.22, .1, 0x13b5a0]].map(([rad, o, col]) => [new THREE.TubeGeometry(path, 220, rad, 10, false), o, col]);
+  for (let k = 0; k < 6; k++) {
+    const g = new THREE.Group();
+    geo.forEach(([t, o, col]) => { const m = new THREE.Mesh(t, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false })); m.userData.o = o * (k ? .62 - k * .07 : 1); g.add(m); });
+    g.userData.k = k; gate.add(g); rings.push(g);
+  }
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256;
+  const x2 = cv.getContext('2d'), gr = x2.createRadialGradient(128, 128, 0, 128, 128, 128);
+  gr.addColorStop(0, 'rgba(190,255,238,.9)'); gr.addColorStop(.25, 'rgba(79,227,200,.45)'); gr.addColorStop(1, 'rgba(19,181,160,0)');
+  x2.fillStyle = gr; x2.fillRect(0, 0, 256, 256);
+  halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+  gate.add(halo);
 } catch (e) { $('#gl').style.display = 'none'; }
 const size = () => { if (!R) return; const w = innerWidth, h = $('#hero .pin').clientHeight; R.setSize(w, h, false); C.aspect = w / h; C.position.z = 10.5 * Math.max(1, 1.25 / C.aspect); C.updateProjectionMatrix(); };
 size(); addEventListener('resize', size);
@@ -250,11 +271,16 @@ gsap.ticker.add((t) => {
   if (!R || scrollY > $('#hero').offsetHeight) return;
   const i = ez(intro), ph = innerWidth < innerHeight;
   const half = Math.tan(18 * Math.PI / 180) * C.position.z;
-  // inside the pill the mark is small and centred; full screen it sits above the headline
-  mark.position.y = lerp(half * (ph ? .28 : .36), 0, A);
-  const pl = $('#wall .pill'), u = 2 * half / $('#hero .pin').clientHeight;
+  // G = 0 far outside the portal, G = 1 through it; A then carries the mark down into the pill
+  const D = C.position.z, T = D * 1.33, gs = ph ? 1.7 : 1, VW = innerWidth, VH = $('#hero .pin').clientHeight;
+  C.setViewOffset(VW, VH, 0, lerp(VH * (ph ? .16 : .155), 0, G), VW, VH);
+  const gone = 1 - cl((G - .8) / .2);
+  rings.forEach((r) => { const z = -r.userData.k * D * .24 + G * T; r.position.z = z; r.scale.setScalar(gs); const o = cl((D - z) / (D * .35)) * gone * i; r.visible = o > 0; r.children.forEach((m) => m.material.opacity = m.userData.o * o); });
+  halo.position.z = -T - .8 + G * T; halo.scale.setScalar(5.2 * gs * (1 + Math.sin(t * 1.6) * .05)); halo.material.opacity = i * (1 - G * .65) * (1 - A);
+  mark.position.set(0, lerp(half * .5 * ez(cl((G - .6) / .4)), 0, A), -T * (1 - G));
+  const pl = $('#wall .pill'), u = 2 * half / VH;
   const fit = Math.min(pl.offsetHeight * u * .6 / 3.7, pl.offsetWidth * u * .6 / 6.4);
-  mark.scale.setScalar(lerp(ph ? .84 : .74, fit, A) * lerp(.4, 1, i));
+  mark.scale.setScalar(lerp(lerp(.36 * gs, ph ? .8 : .66, G), fit, A) * lerp(.4, 1, i));
   mark.rotation.y = (RM ? 0 : Math.sin(t * .5) * .32) + mx * .5 + (1 - i) * 3.2 + A * Math.PI * 2;
   mark.rotation.x = my * .25 - .06;
   mark.children.forEach((m) => { m.position.z = m.userData.z * (1 + Math.sin(t * 1.3 + m.userData.i) * .35); m.position.y = (1 - i) * (m.userData.i % 2 ? 4 : -4); });
@@ -265,14 +291,16 @@ gsap.ticker.add((t) => {
 // ---- scroll choreography ----
 const nav = $('#nav'); let lastY = 0, lenis = null;
 function hero() {
-  const W = innerWidth, H = $('#hero .pin').clientHeight, p = scrollY / H;
+  const W = innerWidth, H = $('#hero .pin').clientHeight, raw = scrollY / H, p = raw - 1.1;
+  G = ez(cl(raw / 1.05));
+  $('#flash').style.opacity = Math.max(0, 1 - Math.abs(G - .78) / .2) * .6;
   A = ez(cl(p / .75));
   const pill = $('#wall .pill'), pw = pill.offsetWidth, ph = pill.offsetHeight;
   const x = (W - lerp(W, pw, A)) / 2, y = (H - lerp(H, ph, A)) / 2;
   $('#star').style.clipPath = `inset(${y}px ${x}px ${y}px ${x}px round ${A * ph / 2}px)`;
   const b = ez(cl((p - 1.5) / .45));
   $('#brand').style.opacity = b; $('#brand').style.background = `rgba(19,181,160,${b})`; $('#gl').style.opacity = 1 - b;
-  const o = 1 - cl(p / .3);
+  const o = 1 - cl(raw / .3);
   $$('.n').forEach((e) => { e.style.opacity = o; e.style.transform = `translateY(${(o - 1) * 50}px)`; e.style.visibility = o ? 'visible' : 'hidden'; });
   const w = $('#wall'); w.style.opacity = cl(A * 1.5 - .35); w.style.transform = `scale(${lerp(1.3, 1, A)})`;
   const m = cl((p - .3) / 2.1) - .4, step = ph + parseFloat(getComputedStyle($('#wall .row')).columnGap);
