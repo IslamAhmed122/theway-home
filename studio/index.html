@@ -27,9 +27,14 @@ nav ul{display:flex;gap:40px;list-style:none;font-size:13.5px;color:#B9C8C4}nav 
 #load{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center}
 #load svg{position:absolute;width:min(440px,76vw)}#load b{font:300 clamp(64px,10vw,110px)/1 Alexandria,system-ui,sans-serif;direction:ltr}
 /* hero */
-#hero{height:340vh;position:relative}
+#hero{height:470vh;position:relative}
+#beh .mq{flex:none}
+#beh{justify-content:flex-start;position:absolute;inset:0;display:flex;align-items:center;direction:ltr;opacity:0;pointer-events:none}
+#beh .mq{font-size:clamp(90px,17vw,270px)}#beh span{color:var(--ink)}#beh span:nth-child(even){color:#6B7A77}
+#glow{position:absolute;left:50%;top:50%;width:var(--gw,400px);height:var(--gh,240px);margin:calc(var(--gh,240px) / -2) 0 0 calc(var(--gw,400px) / -2);border-radius:999px;box-shadow:0 30px 140px 20px rgba(19,181,160,.55);opacity:0;z-index:2}
+#after{position:relative;z-index:6;margin-top:-75vh;padding-top:0}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#wall{position:absolute;inset:0;direction:ltr;opacity:0;--pw:clamp(230px,27vw,430px);--ph:calc(var(--pw) * .59);--g:clamp(14px,2.2vw,34px)}
+#wall{z-index:2;position:absolute;inset:0;direction:ltr;opacity:0;--pw:clamp(230px,27vw,430px);--ph:calc(var(--pw) * .59);--g:clamp(14px,2.2vw,34px)}
 .row{position:absolute;left:50%;top:calc(50% - var(--ph) / 2);display:flex;gap:var(--g);width:max-content;transform:translateX(-50%);will-change:transform}
 .pill{width:var(--pw);height:var(--ph);border-radius:999px;overflow:hidden;flex:none;background:#101816}
 .pill img{width:100%;height:100%;object-fit:cover}.pill.core{visibility:hidden}
@@ -48,7 +53,7 @@ nav ul{display:flex;gap:40px;list-style:none;font-size:13.5px;color:#B9C8C4}nav 
 /* marquee */
 #say{padding:clamp(70px,14vh,150px) 0;overflow:hidden;direction:ltr}
 .mq{display:flex;width:max-content;white-space:nowrap;font-size:clamp(64px,12vw,190px);font-weight:900;line-height:1.55;will-change:transform}
-.mq span{direction:rtl;padding:0 .25em}.mq span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px rgba(79,227,200,.65)}
+.mq span{direction:rtl;padding:0 .25em}.mq span:nth-child(even){color:#6B7A77}
 .mq i{font-style:normal;color:var(--teal);font-size:.5em;align-self:center}
 section.b{padding:clamp(70px,13vh,140px) 0;position:relative}
 .eye{display:flex;align-items:center;gap:10px;color:var(--aqua);font-size:13px;font-weight:600;margin-bottom:16px}
@@ -131,7 +136,7 @@ footer{padding:80px 0 30px;border-top:1px solid var(--line);background:radial-gr
  .lg{width:170px;height:88px}
 }
 @media(prefers-reduced-motion:reduce){
- #hero,#team{height:auto}.pin{position:relative}#team .pin{height:auto;padding:80px 0}#trk{width:auto;overflow:auto}
+ #beh,#glow{display:none}#after{margin-top:0}#hero,#team{height:auto}.pin{position:relative}#team .pin{height:auto;padding:80px 0}#trk{width:auto;overflow:auto}
  .lrow{animation:none;flex-wrap:wrap;width:auto;transform:none}#why li{opacity:1}
 }
 </style>
@@ -142,16 +147,17 @@ footer{padding:80px 0 30px;border-top:1px solid var(--line);background:radial-gr
 <div id="cur" aria-hidden="true">عرض</div>
 <main>
 <section id="hero"><div class="pin">
+ <div id="beh"><div class="mq" id="mq"></div></div>
  <div id="wall" aria-hidden="true"></div>
+ <div id="glow" aria-hidden="true"></div>
  <div id="star"><canvas id="gl" aria-hidden="true"></canvas><div id="brand"><span>THE WAY</span></div></div>
  <div class="note n a">ذا واي للحلول الرقمية<br>حلول تسويقية شاملة ومتكاملة</div>
  <div class="note n b">الهوية · المواقع · التطبيقات<br>التسويق الرقمي · الفعاليات</div>
  <div id="h1" class="n"><h1>الطريق إلى النجاح <em>نعمل بشغف.</em></h1><p>نحن شركة تعمل بشغف لتحقيق أهداف الشركات في العالم الرقمي، من خلال حلول تسويقية شاملة ومتكاملة.</p><div class="row2"><a class="btn" href="#work">شاهد أعمالنا</a><a class="btn w" href="#contact">ابدأ مشروعك</a></div></div>
 </div></section>
 
-<section id="say" aria-label="النجاح يبدأ بخطوة واحدة"><div class="mq" id="mq"></div></section>
 
-<section class="b" style="padding-top:0"><div class="wrap"><div class="stats" id="stats"></div></div></section>
+<section class="b" id="after"><div class="wrap"><div class="stats" id="stats"></div></div></section>
 
 <section class="b" id="clients" style="padding-top:20px"><div class="wrap"><div class="eye">عملاؤنا</div><h2>علامات <small style="display:inline">وثقت في الطريق.</small></h2></div><div id="logos" style="margin-top:36px"></div></section>
 
@@ -186,7 +192,7 @@ const im = (n) => `../img/${n}.webp`;
 const rows = [['00', '22', '42', '19', '06'], ['36', '05', null, '43', '15'], ['07', '37', '45', '18', '34']];
 $('#wall').innerHTML = rows.map((r) => `<div class="row">${r.map((n) => n ? `<div class="pill"><img src="${im(n)}" alt=""></div>` : '<div class="pill core"></div>').join('')}</div>`).join('');
 const words = ['النجاح يبدأ بخطوة واحدة', 'نعمل بشغف'];
-$('#mq').innerHTML = [0, 1, 2].map(() => words.map((w) => `<span>${w}</span><i>◆</i>`).join('')).join('');
+$('#mq').innerHTML = words.map((w) => `<span>${w}.</span>`).join('');
 $('#stats').innerHTML = [[450, '+', 'مشروع منجز', 'من الهوية حتى الإطلاق'], [10, '', 'سنوات من الخبرة', 'في التسويق الرقمي وبناء العلامات'], [25, '+', 'جائزة', 'تقديرًا لجودة العمل'], [6, '', 'خدمات متكاملة', 'تحت سقف واحد']]
   .map(([n, s, t, d]) => `<div class="card st"><i></i><b><span data-n="${n}">${n}</span><sup>${s}</sup></b><h4>${t}</h4><p>${d}</p></div>`).join('');
 const lg = (a) => [...a, ...a].map((n) => `<div class="lg"><img src="../img/c${n}.png" alt="" loading="lazy"></div>`).join('');
@@ -270,15 +276,21 @@ function hero() {
   const m = cl((p - .3) / 2.1) - .4, step = ph + parseFloat(getComputedStyle($('#wall .row')).columnGap);
   $$('#wall .row').forEach((r, i) => { r.style.transform = `translate(calc(-50% + ${i === 1 ? 0 : (i ? 1 : -1) * m * W * .42}px), ${(i - 1) * step}px)`; });
   const side = ez(cl((p - .75) / 1.5)) * W * .045;
-  [...$$('#wall .row')[1].children].forEach((e, i) => { if (i !== 2) e.style.transform = `translateX(${(i < 2 ? -1 : 1) * side}px)`; });
+  // the wall breaks apart, the sentence comes through behind it, then the brand pill leaves too
+  const out = ez(cl((p - 2.05) / .85)), q = ez(cl((p - 2.85) / .45));
+  [...$$('#wall .row')[1].children].forEach((e, i) => { if (i !== 2) { e.style.transform = `translateX(${(i < 2 ? -1 : 1) * (side + out * W * .8)}px)`; e.style.opacity = 1 - out; } });
+  $$('#wall .row').forEach((r, i) => { if (i !== 1) { r.style.transform += ` translateY(${(i - 1) * out * H * .6}px)`; r.style.opacity = 1 - out; } });
+  const st = $('#star').style; st.opacity = 1 - q; st.transform = `scale(${1 - q * .45})`;
+  const gl = $('#glow').style; gl.setProperty('--gw', pw + 'px'); gl.setProperty('--gh', ph + 'px'); gl.opacity = b * (1 - q); gl.transform = `scale(${1 - q * .45})`;
+  const beh = $('#beh'), line = $('#mq'), k = cl((p - 2.05) / 2.1);
+  beh.style.opacity = cl((p - 2.05) / .3);
+  line.style.transform = `translate3d(${lerp(W * .42 - line.offsetWidth, W * .06, k)}px,0,0)`;
 }
 if (!RM) {
   gsap.registerPlugin(ScrollTrigger);
   lenis = new Lenis({ lerp: .085 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000));
-  const onScroll = () => { const y = scrollY; nav.classList.toggle('solid', y > innerHeight * .25); if (y < $('#hero').offsetHeight) hero(); nav.classList.toggle('hide', y > lastY && y > innerHeight * 3); lastY = y; };
+  const onScroll = () => { const y = scrollY; nav.classList.toggle('solid', y > innerHeight * .25); if (y < $('#hero').offsetHeight + innerHeight) hero(); nav.classList.toggle('hide', y > lastY && y > innerHeight * 3); lastY = y; };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', hero); hero();
-  const mq = $('#mq');
-  gsap.fromTo(mq, { x: () => innerWidth - mq.offsetWidth }, { x: 0, ease: 'none', scrollTrigger: { trigger: '#say', start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
   const rise = (sel, stagger = .09) => { gsap.set(sel, { y: 90, opacity: 0 }); ScrollTrigger.batch(sel, { start: 'top 92%', once: true, onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger, clearProps: 'transform,opacity' }) }); };
   rise('.st'); rise('.sv'); rise('.wk'); rise('.head, .cta, #contact .g>*');
   $$('[data-n]').forEach((el) => { const o = { v: 0 }; ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => gsap.fromTo(o, { v: 0 }, { v: +el.dataset.n, duration: 1.8, ease: 'power3.out', onUpdate: () => el.textContent = Math.round(o.v) }) }); });
