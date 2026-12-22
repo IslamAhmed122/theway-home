@@ -28,12 +28,12 @@ nav ul{display:flex;gap:40px;list-style:none;font-size:13.5px;color:#B9C8C4}nav 
 #load svg{position:absolute;width:min(440px,76vw)}#load b{font:300 clamp(64px,10vw,110px)/1 Alexandria,system-ui,sans-serif;direction:ltr}
 /* hero */
 #flash{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 46%,#E6FFF8,#4FE3C8 26%,rgba(19,181,160,.45) 55%,transparent 80%)}
-#hero{height:830vh;position:relative}
+#hero{height:860vh;position:relative}
 #beh .mq{flex:none}
 #beh{justify-content:flex-start;position:absolute;inset:0;display:flex;align-items:center;direction:ltr;opacity:0;pointer-events:none}
 #beh .mq{font-size:clamp(100px,17vw,320px);font-weight:600;line-height:1.1;letter-spacing:-.03em;text-transform:uppercase;position:relative}#beh .mq span{padding:0 .13em;color:#5C6663;transition:color .35s}#beh .mq span.on{color:#E6EDEB}
 #glow{position:absolute;left:50%;top:50%;width:var(--gw,400px);height:var(--gh,240px);margin:calc(var(--gh,240px) / -2) 0 0 calc(var(--gw,400px) / -2);border-radius:999px;box-shadow:0 30px 140px 20px rgba(19,181,160,.5),inset 0 0 44px 2px rgba(214,255,246,.45);opacity:0;z-index:4;pointer-events:none}
-#after{position:relative;padding-top:40px}
+#after{position:relative;z-index:6;margin-top:-35vh;margin-top:-35svh;padding-top:24px}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #wall{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);z-index:2;position:absolute;inset:0;direction:ltr;opacity:0;--pw:min(27vw, calc((100svh - 2 * var(--g) - 56px) / 1.77));--ph:calc(var(--pw) * .59);--g:clamp(14px,2.2vw,34px)}
 .row{position:absolute;left:50%;top:calc(50% - var(--ph) / 2);display:flex;gap:var(--g);width:max-content;transform:translateX(-50%);will-change:transform}
@@ -137,7 +137,7 @@ footer{padding:80px 0 30px;border-top:1px solid var(--line);background:radial-gr
  .lg{width:170px;height:88px}
 }
 @media(prefers-reduced-motion:reduce){
- #beh,#glow,#flash{display:none}#hero,#team{height:auto}.pin{position:relative}#team .pin{height:auto;padding:80px 0}#trk{width:auto;overflow:auto}
+ #beh,#glow,#flash{display:none}#after{margin-top:0}#hero,#team{height:auto}.pin{position:relative}#team .pin{height:auto;padding:80px 0}#trk{width:auto;overflow:auto}
  .lrow{animation:none;flex-wrap:wrap;width:auto;transform:none}#why li{opacity:1}
 }
 </style>
@@ -377,7 +377,8 @@ function hero() {
 }
 if (!RM) {
   gsap.registerPlugin(ScrollTrigger);
-  lenis = new Lenis({ lerp: .085 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000));
+  // on touch screens Lenis drives the scroll too, so a hard flick cannot fly past the sequence
+  lenis = new Lenis({ lerp: .085, syncTouch: matchMedia('(pointer: coarse)').matches, syncTouchLerp: .07, touchMultiplier: .9, touchInertiaMultiplier: 14 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000));
   const onScroll = () => { const y = scrollY; nav.classList.toggle('solid', y > innerHeight * .25); if (y < $('#hero').offsetHeight + innerHeight) hero(); const d = y - lastY; if (y < 40) { nav.classList.remove('hide'); lastY = y; } else if (Math.abs(d) > 4) { nav.classList.toggle('hide', d > 0); lastY = y; } };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', hero); hero();
   const rise = (sel, stagger = .09) => { gsap.set(sel, { y: 90, opacity: 0 }); ScrollTrigger.batch(sel, { start: 'top 92%', once: true, onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger, clearProps: 'transform,opacity' }) }); };
