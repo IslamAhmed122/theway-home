@@ -18,6 +18,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
 nav{position:fixed;z-index:20;inset:0 0 auto 0;height:86px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4.5vw,64px);background:linear-gradient(rgba(7,12,11,.92),rgba(7,12,11,0));transition:transform .45s cubic-bezier(.7,0,.2,1)}
 nav.hide{transform:translateY(-100%)}
+nav.solid{background:rgba(7,12,11,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav img{height:54px;width:auto}
 nav ul{display:flex;gap:40px;list-style:none;font-size:13.5px;color:#B9C8C4}nav ul a:hover{color:var(--aqua)}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 24px;border-radius:8px;background:var(--teal);color:#03100D;font:600 14px Alexandria,sans-serif;border:0;cursor:pointer;position:relative;overflow:hidden;isolation:isolate}
@@ -274,7 +275,7 @@ function hero() {
 if (!RM) {
   gsap.registerPlugin(ScrollTrigger);
   lenis = new Lenis({ lerp: .085 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000));
-  const onScroll = () => { const y = scrollY; if (y < $('#hero').offsetHeight) hero(); nav.classList.toggle('hide', y > lastY && y > innerHeight * 3); lastY = y; };
+  const onScroll = () => { const y = scrollY; nav.classList.toggle('solid', y > innerHeight * .25); if (y < $('#hero').offsetHeight) hero(); nav.classList.toggle('hide', y > lastY && y > innerHeight * 3); lastY = y; };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', hero); hero();
   const mq = $('#mq');
   gsap.fromTo(mq, { x: () => innerWidth - mq.offsetWidth }, { x: 0, ease: 'none', scrollTrigger: { trigger: '#say', start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
