@@ -184,47 +184,71 @@ header nav a:hover{color:var(--tealD)}
 </section>
 
 <style>
-#about{padding:80px 0 120px}
-#about .in{background:rgba(255,255,255,.82);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);border-radius:36px;padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(36px,5vw,72px);box-shadow:0 30px 80px rgba(11,15,14,.06)}
-.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
-.st div{border-top:2px solid var(--ink);padding-top:18px}
-.st b{display:block;font:900 clamp(56px,9vw,150px)/1 var(--d);letter-spacing:-.04em}
-.st>div>span{color:var(--mute);font-size:clamp(14px,1.5vw,19px)}
-.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;margin-top:80px}
-.ab p{color:#2E3836;font-size:18px;margin:18px 0 0}
-.ck{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}.ck li{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:14px;background:var(--bg)}
-.vv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:72px}
-.vv div{background:var(--bg);border-radius:22px;padding:26px;transition:background .4s,color .4s,transform .4s}
-.vv div:hover{background:var(--ink);color:#fff;transform:translateY(-6px)}.vv div:hover p{color:#B9C6C2}.vv div:hover h3{color:var(--teal)}
-.vv h3{font-size:22px}.vv p{color:var(--mute);font-size:15px;margin:10px 0 0;line-height:1.75}
-#team{margin-top:110px}
-@media(max-width:640px){#about .tm{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:36px}
-.tm figure{margin:0}
-.tm img{width:100%;aspect-ratio:1/1.15;object-fit:cover;border-radius:18px;filter:grayscale(1);transition:filter .5s,transform .5s}
-.tm figure:hover img{filter:none;transform:translateY(-8px)}
-.tm b{display:block;margin-top:12px;font-size:15px}.tm span{font-size:13px;color:var(--mute);line-height:1.5;display:block}
-@media(max-width:900px){.ab,.vv{grid-template-columns:repeat(1,minmax(0,1fr));gap:24px}.ab{margin-top:56px;gap:44px}.st{gap:10px}.st b{font-size:clamp(32px,10.5vw,84px)}.tm{grid-template-columns:repeat(3,minmax(0,1fr))}.tm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#about{padding:0;background:#08110F;color:#EAF3F1;border-radius:clamp(28px,4vw,56px);margin:40px 0}
+#about .ey{color:#4FE3C8}#about .ey:before{background:#4FE3C8}#about .t{color:#4FE3C8}
+.mf{padding-top:clamp(90px,14vh,170px)}
+.mf h2{font:900 clamp(40px,7.4vw,118px)/1.3 var(--d);margin:22px 0 0;max-width:12em}
+.mf p{font:600 clamp(22px,3vw,44px)/1.9 var(--d);margin:48px 0 0;max-width:27em}
+.mf p .k{color:#4FE3C8}
+.why{padding-top:clamp(100px,18vh,200px);padding-bottom:clamp(60px,10vh,120px)}
+.why .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,5vw,90px);align-items:end}
+.why h3{font:800 clamp(32px,4.4vw,66px)/1.4 var(--d);margin:12px 0 0}
+.why .hd p{margin:0;color:#A9BCB7;font-size:clamp(16px,1.4vw,19px);line-height:2}
+.ck{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.ck li{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:10px 20px;font-size:15px}
+.ck li:before{content:"";width:8px;height:8px;border-radius:9px;background:#13B5A0}
+.nums{margin-top:clamp(48px,8vh,90px)}
+.nums div{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid rgba(255,255,255,.14);padding:18px 0;position:relative}
+.nums div:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.nums div:before{content:"";position:absolute;inset:0;background:#13B5A0;transform:scaleX(0);transform-origin:right;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.nums div:hover:before{transform:scaleX(1)}
+.nums div>*{position:relative}.nums div:hover,.nums div:hover .t{color:#04110f!important}
+.nums b{font:900 clamp(70px,13vw,210px)/1.05 var(--d);letter-spacing:-.04em}
+.nums div>span{font:600 clamp(18px,2.6vw,38px)/1.6 var(--d);text-align:left}
+.rd{height:340vh;position:relative}
+.rd .stk{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,4vh,44px)}
+.rd .trk{display:flex;gap:22px;width:max-content;padding:0 clamp(20px,8vw,140px);will-change:transform}
+.rd article{width:min(600px,82vw);height:min(500px,62vh);border-radius:32px;padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;flex:none}
+.rd article i{position:absolute;top:-.12em;left:.1em;font:900 clamp(150px,20vw,290px)/1 var(--d);font-style:normal;opacity:.13}
+.rd h3{font:900 clamp(46px,6vw,92px)/1.4 var(--d);margin:0}
+.rd p{font-size:clamp(16px,1.5vw,21px);line-height:2;margin:8px 0 0;max-width:24em}
+.rd .s1{background:#13B5A0;color:#04110f}.rd .s2{background:#F3F5F4;color:#0B0F0E}.rd .s3{background:#10221E;border:1px solid rgba(79,227,200,.3)}.rd .s4{background:#4FE3C8;color:#04110f}
+.rd .ln{margin:0 clamp(20px,8vw,140px);height:2px;background:rgba(255,255,255,.14);position:relative}
+.rd .ln b{position:absolute;inset:0;background:#4FE3C8;transform-origin:right;transform:scaleX(var(--p,0))}
+.rd .ln u{position:absolute;top:-7px;right:calc(var(--p,0) * (100% - 16px));width:16px;height:16px;border-radius:50%;background:#4FE3C8;box-shadow:0 0 0 7px rgba(79,227,200,.18)}
+#team{padding-top:clamp(70px,12vh,140px);padding-bottom:clamp(80px,12vh,150px)}
+#team h3{font:900 clamp(40px,6vw,92px)/1.4 var(--d);margin:10px 0 0}
+.tm{display:flex;gap:12px;height:clamp(380px,62vh,560px);margin-top:36px}
+.tm figure{margin:0;flex:1;min-width:0;position:relative;border-radius:26px;overflow:hidden;cursor:pointer;transition:flex .7s cubic-bezier(.7,0,.2,1)}
+.tm figure.on{flex:3.6}
+.tm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(1) brightness(.7);transition:filter .6s}
+.tm figure.on img{filter:none}
+.tm figcaption{position:absolute;inset:auto 0 0 0;padding:60px 22px 22px;background:linear-gradient(transparent,rgba(4,12,10,.92));opacity:0;transform:translateY(14px);transition:opacity .4s,transform .4s;white-space:nowrap}
+.tm figure.on figcaption{opacity:1;transform:none;transition-delay:.25s}
+.tm b{display:block;font:800 clamp(17px,1.7vw,25px)/1.6 var(--d)}.tm span{font-size:14px;color:#4FE3C8}
+@media(max-width:900px){.why .hd{grid-template-columns:minmax(0,1fr)}
+.tm{overflow-x:auto;height:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.tm figure,.tm figure.on{flex:0 0 72%;aspect-ratio:3/4;scroll-snap-align:start}
+.tm img{filter:none}.tm figcaption{opacity:1;transform:none;white-space:normal}}
+@media(prefers-reduced-motion:reduce){.rd{height:auto}.rd .stk{position:static;height:auto}.rd .trk{width:auto;flex-wrap:wrap}.rd .ln{display:none}}
+header .bar{background:rgba(255,255,255,.94)}
+@media(max-width:640px),(max-aspect-ratio:9/10){#wks .cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px 0}#wks .cats button{flex:none}#wks .cats::-webkit-scrollbar{display:none}}
 </style>
-<section class="sec" id="about"><div class="in">
+<section class="sec" id="about">
+<div class="in mf">
 <span class="ey">من نحن</span>
-<div class="st"><div><b dir="ltr" style="text-align:right"><span id="n1">450</span><span class="t">+</span></b><span>مشروع منجز</span></div><div><b dir="ltr" style="text-align:right"><span id="n2">10</span></b><span>سنوات من الخبرة</span></div><div><b dir="ltr" style="text-align:right"><span id="n3">25</span><span class="t">+</span></b><span>جائزة</span></div></div>
-<div class="ab">
-<div><h3 class="rv" style="font-size:clamp(28px,3vw,44px)">النجاح يبدأ بخطوة واحدة.</h3>
-<p>نحن شركة متخصصة ملتزمة بتحقيق أهداف الشركات في العالم الرقمي. نستخدم التسويق العصبي أداةً قوية لتحقيق النجاح من خلال علم النفس والعوامل النفسية وعلم الألوان والأشكال. نستخدم الذكاء الاصطناعي لتحليل البيانات فقط، ونعتمد أساسًا على القدرات البشرية والذهنية والمشاعر لفهم سلوك الجمهور واحتياجاته وتفضيلاته.</p></div>
-<div><h3 class="rv" style="font-size:clamp(28px,3vw,44px)">لماذا تختارنا؟</h3>
-<p>الإتقان عملة نادرة، لكننا سعينا لتحقيق الكمال والتميز من خلال فريق من الخبراء ذوي خبرة واسعة في جميع جوانب التسويق الرقمي، وخدمات عالية الجودة تفتح معًا عالمًا من التألق والنجاح.</p>
-<ul class="ck"><li>أفكار جديدة وعصرية</li><li>تنسيق وتقدّم في العمل</li><li>فريق دقيق وودود</li></ul></div>
+<h2 class="rv">النجاح يبدأ بخطوة واحدة.</h2>
+<p id="mfp">نحن شركة متخصصة ملتزمة بتحقيق أهداف الشركات في العالم الرقمي. نستخدم التسويق العصبي أداةً قوية لتحقيق النجاح من خلال علم النفس والعوامل النفسية وعلم الألوان والأشكال. نستخدم الذكاء الاصطناعي لتحليل البيانات فقط، ونعتمد أساسًا على القدرات البشرية والذهنية والمشاعر لفهم سلوك الجمهور واحتياجاته وتفضيلاته.</p>
 </div>
-<div class="vv">
-<div><h3>رؤيتنا</h3><p>أن نكون الشركة الأولى في منطقة الخليج العربي ونصل إلى السوق العالمي، دون التقليل من القدرات العربية.</p></div>
-<div><h3>قيمنا</h3><p>الجودة والتميز، والنزاهة وأخلاقيات العمل، وعلاقات طويلة ومستدامة مع عملائنا وشركائنا.</p></div>
-<div><h3>رسالتنا</h3><p>تحقيق النجاح والتطور للشركات، بفريق عربي مبدع ومحترف قادر على الوصول العالمي.</p></div>
-<div><h3>أهدافنا</h3><p>مساعدة عملائنا على تحقيق أهدافهم وزيادة أرباحهم، وبناء علامة قوية، وزيادة زيارات مواقعهم.</p></div>
+<div class="in why">
+<div class="hd"><div><span class="ey">لماذا تختارنا؟</span><h3 class="rv">الإتقان عملة نادرة.</h3></div>
+<div><p>لكننا سعينا لتحقيق الكمال والتميز من خلال فريق من الخبراء ذوي خبرة واسعة في جميع جوانب التسويق الرقمي، وخدمات عالية الجودة تفتح معًا عالمًا من التألق والنجاح.</p>
+<ul class="ck"><li>أفكار جديدة وعصرية</li><li>تنسيق وتقدّم في العمل</li><li>فريق دقيق وودود</li></ul></div></div>
+<div class="nums"><div><b dir="ltr"><span id="n1">450</span><span class="t">+</span></b><span>مشروع منجز</span></div><div><b dir="ltr"><span id="n2">10</span></b><span>سنوات من الخبرة</span></div><div><b dir="ltr"><span id="n3">25</span><span class="t">+</span></b><span>جائزة</span></div></div>
 </div>
-<div id="team"><h3 class="rv" style="font-size:clamp(32px,4vw,60px)">فريق النجاح.</h3><div class="tm" id="tm"></div></div>
-</div></section>
-
+<div class="rd" id="rd"><div class="stk"><div class="trk"><article class="s1"><i aria-hidden="true">01</i><h3>رؤيتنا</h3><p>أن نكون الشركة الأولى في منطقة الخليج العربي ونصل إلى السوق العالمي، دون التقليل من القدرات العربية.</p></article><article class="s2"><i aria-hidden="true">02</i><h3>رسالتنا</h3><p>تحقيق النجاح والتطور للشركات، بفريق عربي مبدع ومحترف قادر على الوصول العالمي.</p></article><article class="s3"><i aria-hidden="true">03</i><h3>قيمنا</h3><p>الجودة والتميز، والنزاهة وأخلاقيات العمل، وعلاقات طويلة ومستدامة مع عملائنا وشركائنا.</p></article><article class="s4"><i aria-hidden="true">04</i><h3>أهدافنا</h3><p>مساعدة عملائنا على تحقيق أهدافهم وزيادة أرباحهم، وبناء علامة قوية، وزيادة زيارات مواقعهم.</p></article></div><div class="ln" aria-hidden="true"><b></b><u></u></div></div></div>
+<div class="in" id="team"><span class="ey">الناس وراء العمل</span><h3 class="rv">فريق النجاح.</h3><div class="tm" id="tm"></div></div>
+</section>
 <style>
 #contact{min-height:100vh;display:flex;flex-direction:column;text-align:center;padding:16vh 0 24px}#contact>.in{flex:1;width:100%;display:flex;flex-direction:column}
 #contact h2{font-size:clamp(38px,7.2vw,128px);letter-spacing:-.03em;line-height:1.2}
@@ -335,7 +359,8 @@ $('#svs .dots').innerHTML = services.map(() => '<i></i>').join('');
 $('#cpt').textContent = services[0][0];
 const lrow = (arr) => { const h = arr.map(([f, n]) => `<span><img src="img/c${f}.png" alt="${n}" loading="lazy"></span>`).join(''); return h + h; };
 $('#mqa').innerHTML = lrow(clients.slice(0, 10)); $('#mqb').innerHTML = lrow(clients.slice(10));
-$('#tm').innerHTML = team.map(([f, n, r]) => `<figure><img src="img/team_${f}.jpg" alt="${n}" loading="lazy"><b>${n}</b><span>${r}</span></figure>`).join('');
+$('#tm').innerHTML = team.map(([f, n, r], i) => `<figure tabindex="0"${i ? '' : ' class="on"'}><img src="img/team_${f}.jpg" alt="${n}" loading="lazy"><figcaption><b>${n}</b><span>${r}</span></figcaption></figure>`).join('');
+$$('#tm figure').forEach((f) => ['pointerenter', 'focus', 'click'].forEach((ev) => f.addEventListener(ev, () => $$('#tm figure').forEach((x) => x.classList.toggle('on', x === f)))));
 
 // ---------- three ----------
 const PH = () => innerWidth <= 640 || innerWidth / innerHeight < .9;
@@ -381,13 +406,21 @@ const out = () => ({ p: new THREE.Vector3(), q: new THREE.Quaternion(), s: 1, d:
 let svcHL = services[0][2], wallF = 0, svcP = 0;
 const uniq = (i) => i < files.length;
 // services: the active service's work arranges itself into a tidy grid; everything else steps back
+// phones: the pictures fill the free area between the header and the service panel
+const phoneGrid = (n, sel = '#svs', opts = [2, 3]) => {
+  const pl = document.querySelector(sel + ' .pl'), top = 100, bottom = Math.max(top + 200, innerHeight - (pl ? pl.offsetHeight : 260) - 30);
+  const ppu = innerHeight / (2 * Math.tan(19 * Math.PI / 180) * C.position.z), w = VW() * .9, h = (bottom - top) / ppu * .94;
+  let best = null;
+  for (const c of opts) { const rows = Math.ceil(n / c), s = Math.min(w / ((c - 1) * 1.1 + 1), h / ((rows - 1) * 1.42 + 1.34)); if (!best || s > best.s) best = { cols: c, s }; }
+  best.y = (innerHeight / 2 - (top + bottom) / 2) / ppu; return best;
+};
 const svcTarget = (i, t, o) => {
   const ph = PH(), list = cards.filter((m) => uniq(m.userData.i) && svcHL.includes(m.userData.c)).slice(0, ph ? 6 : 9), r = list.indexOf(cards[i]);
   if (r < 0) { const h = cards[i].userData.rnd; o.p.set((ph ? 0 : -VW() / 4) + (h[0] - .5) * 6, (ph ? 1.4 : 0) + (h[1] - .5) * 4, -7 - h[2] * 4); o.q.setFromEuler(e.set(0, (h[3] - .5) * 1.4, 0)); o.s = .5; o.o = 0; o.d = 1; return; }
-  const cols = 3, rows = Math.ceil(list.length / cols), row = Math.floor(r / cols), inRow = Math.min(cols, list.length - row * cols), col = r % cols;
-  const s = ph ? .8 : Math.min(1.22, VW() * .46 / 4.6), dx = s * 1.14, dy = s * 1.47;
+  const g = ph ? phoneGrid(list.length) : null, cols = ph ? g.cols : 3, rows = Math.ceil(list.length / cols), row = Math.floor(r / cols), inRow = Math.min(cols, list.length - row * cols), col = r % cols;
+  const s = ph ? g.s : Math.min(1.22, VW() * .46 / 4.6), dx = s * (ph ? 1.1 : 1.14), dy = s * (ph ? 1.42 : 1.47);
   const drift = ph ? 0 : (col - 1) * (col - 1) * -.22 + .14 + (col === 1 ? -1 : 1) * (((svcP * 6) % 1) - .5) * .22;
-  o.p.set((ph ? 0 : -VW() / 4) + ((inRow - 1) / 2 - col) * dx, (ph ? 1.45 : -.2) + ((rows - 1) / 2 - row) * dy + drift + Math.sin(t * .8 + r) * .04, (col - 1) * -.12);
+  o.p.set((ph ? 0 : -VW() / 4) + ((inRow - 1) / 2 - col) * dx, (ph ? g.y : -.2) + ((rows - 1) / 2 - row) * dy + drift + Math.sin(t * .8 + r) * .04, ph ? 0 : (col - 1) * -.12);
   o.q.setFromEuler(e.set(0, ph ? 0 : .16, 0)); o.s = s; o.o = 1; o.d = 0; };
 const F = [
   (i, t, o) => { // 0 the sea: a carpet of work rolling toward the viewer behind the headline
@@ -412,11 +445,11 @@ const F = [
     const ph = PH(), on = !wallF || cards[i].userData.c === wallF;
     const list = cards.filter((m) => uniq(m.userData.i) && (!wallF || m.userData.c === wallF)), r = list.indexOf(cards[i]);
     if (r < 0) { const h = cards[i].userData.rnd; o.p.set((ph ? 0 : -VW() / 4) + (h[0] - .5) * 5, (h[1] - .5) * 6, -8); o.q.identity(); o.s = .4; o.o = 0; o.d = 1; return; }
-    const cols = wallF ? 3 : 7, rows = Math.ceil(list.length / cols), row = Math.floor(r / cols), col = r % cols;
+    const g = ph ? phoneGrid(list.length, '#wks', wallF ? [2, 3, 4] : [4, 5, 6, 7]) : null, cols = ph ? g.cols : wallF ? 3 : 7, rows = Math.ceil(list.length / cols), row = Math.floor(r / cols), col = r % cols;
     const inRow = Math.min(cols, list.length - row * cols);
-    const s = wallF ? (ph ? Math.min(.9, VW() * .18) : Math.min(1.35, VW() * .46 / 4.6)) : (ph ? Math.min(.56, VW() * .113) : Math.min(.8, VW() * .47 / 8));
+    const s = ph ? g.s : wallF ? Math.min(1.35, VW() * .46 / 4.6) : Math.min(.8, VW() * .47 / 8);
     o.p.set(((inRow - 1) / 2 - col) * s * 1.14, ((rows - 1) / 2 - row) * s * 1.46 + Math.sin(col * .7 + row * .5 + t * 1.1) * .03, 0);
-    tilt.setFromEuler(e.set(wallF ? 0 : -.1, ph ? 0 : .2, 0)); o.p.applyQuaternion(tilt); o.p.x += ph ? 0 : -VW() / 4; o.p.y += ph ? (innerWidth > 640 ? 1 : 1.45) : -.2;
+    tilt.setFromEuler(e.set(wallF || ph ? 0 : -.1, ph ? 0 : .2, 0)); o.p.applyQuaternion(tilt); o.p.x += ph ? 0 : -VW() / 4; o.p.y += ph ? g.y : -.2;
     o.q.copy(tilt); o.s = s; o.d = 0; o.o = 1; },
   (i, t, o) => { // 3 clients: the work clears the stage
     const a = i / N * Math.PI * 2; o.p.set(Math.cos(a) * 14, Math.sin(a) * 9, -4); o.q.setFromEuler(e.set(0, a, 0)); o.s = .7; o.d = 0; o.o = 0; },
@@ -489,7 +522,7 @@ gsap.ticker.add(tick);
 const cx = gsap.quickTo(curEl, 'x', { duration: .2 }), cy = gsap.quickTo(curEl, 'y', { duration: .2 });
 addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') document.body.classList.add('mouse'); overUI = !!e.target.closest('a,button,header,.pl,#lb2,#mm,.sub'); mx = e.clientX; my = e.clientY; cx(mx); cy(my); tx(mx); ty(my); });
 let lastFocus = null;
-addEventListener('click', (e) => { if (e.target.closest('a,button,header,.hst,.pl,#lb2,#mm,.sub,.tm,.vv,.st,.ab')) return; const h = pick(e.clientX, e.clientY); if (!h) return; const d = h.userData;
+addEventListener('click', (e) => { if (e.target.closest('a,button,header,.hst,.pl,#lb2,#mm,.sub,#about')) return; const h = pick(e.clientX, e.clientY); if (!h) return; const d = h.userData;
   $('#lbi').src = `img/${d.f}.webp`; $('#lbi').alt = CAT[d.c]; $('#lbt').textContent = CAT[d.c]; lastFocus = document.activeElement; $('#lb2').classList.add('on'); lenis && lenis.stop(); gsap.fromTo('#lbi', { scale: .7, opacity: 0 }, { scale: 1, opacity: 1, duration: .6, ease: 'expo.out' }); setTimeout(() => $('#lbx').focus(), 50); });
 const closeLb = () => { if (!$('#lb2').classList.contains('on')) return; $('#lb2').classList.remove('on'); lenis && lenis.start(); lastFocus && lastFocus.focus && lastFocus.focus(); };
 $('#lbx').addEventListener('click', closeLb); $('#lb2').addEventListener('click', (e) => { if (e.target.id === 'lb2') closeLb(); });
@@ -526,11 +559,17 @@ const count = (el, n) => { const o = { v: 0 }; ScrollTrigger.create({ trigger: e
 count($('#n1'), 450); count($('#n2'), 10); count($('#n3'), 25);
 if (!RM) {
   $$('.rv').forEach((h) => gsap.from(h, { opacity: 0, y: 40, duration: 1.1, ease: 'expo.out', clearProps: 'opacity,transform', scrollTrigger: { trigger: h, start: 'top 92%' } }));
+  // من نحن: the statement lights up word by word, then the four stations travel along the road
+  const mfp = $('#mfp'), key = ['العصبي', 'النفس', 'البشرية', 'والمشاعر'];
+  mfp.innerHTML = mfp.textContent.trim().split(/\s+/).map((w) => `<span${key.some((k) => w.includes(k)) ? ' class="k"' : ''}>${w}</span>`).join(' ');
+  gsap.fromTo('#mfp span', { opacity: .14 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: mfp, start: 'top 82%', end: 'bottom 55%', scrub: true } });
+  const trk = $('#rd .trk'), stk = $('#rd .stk');
+  ScrollTrigger.create({ trigger: '#rd', start: 'top top', end: 'bottom bottom', onUpdate: (s) => {
+    const p = Math.min(1, Math.max(0, (s.progress - .04) / .9));
+    trk.style.transform = `translate3d(${p * Math.max(0, trk.offsetWidth - stk.clientWidth)}px,0,0)`; stk.style.setProperty('--p', p);
+  } });
   gsap.from('.mq', { x: (i) => i ? -120 : 120, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.mq', start: 'top 90%' } });
   gsap.from('.pt li', { y: 60, opacity: 0, stagger: .09, duration: 1, ease: 'expo.out', clearProps: 'opacity,transform', scrollTrigger: { trigger: '.pt ul', start: 'top 90%' } });
-  gsap.from('.vv div', { y: 50, opacity: 0, stagger: .05, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '.vv', start: 'top 92%' } });
-  gsap.from('.tm figure', { y: 40, opacity: 0, stagger: .06, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '.tm', start: 'top 92%' } });
-  gsap.from('#about .in', { y: 120, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '#about', start: 'top 85%' } });
 }
 
 // ---------- loader + intro ----------
