@@ -25,7 +25,6 @@ h1,h2,h3{font-family:var(--d);font-weight:800;margin:0;line-height:1.08}
 .mag:hover{background:var(--tealD)}
 .gh{background:rgba(255,255,255,.7);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(10px)}
 .gh:hover{background:#fff}
-.rv{clip-path:inset(0 0 0 0)}
 :focus-visible{outline:2px solid var(--tealD);outline-offset:4px}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -70,8 +69,8 @@ header nav a:hover{color:var(--tealD)}
 <style>
 .sec{position:relative;z-index:2}
 #top{height:100vh;min-height:640px;display:flex;align-items:center;overflow:hidden}
-#top .in{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;text-align:center;margin-top:9vh}
-@media(max-height:720px) and (min-aspect-ratio:9/10){#top .in{margin-top:6vh!important}}
+#top .in{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;text-align:center;margin-top:-7vh}
+@media(max-height:720px) and (min-aspect-ratio:9/10){#top .in{margin-top:-1vh!important}}
 #top h1{font-size:clamp(56px,min(7.6vw,13vh),136px);letter-spacing:-.045em;position:relative;text-shadow:0 0 30px rgba(243,245,244,.95),0 0 60px rgba(243,245,244,.9)}
 #top .ey{position:relative}
 .hglow{position:absolute;inset:-12vh 0;background:radial-gradient(ellipse 40% 48% at 50% 50%,rgba(243,245,244,.92),rgba(243,245,244,.6) 45%,rgba(243,245,244,0) 72%);pointer-events:none}
@@ -140,7 +139,7 @@ header nav a:hover{color:var(--tealD)}
 </div></div></section>
 
 <style>
-#clients{padding:150px 0 140px;position:relative;z-index:2}
+#clients{padding:150px 0 40px;position:relative;z-index:2}
 .clh{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
 .clh p{color:var(--mute);max-width:460px;margin:0;font-size:17px}
 .num{font:900 clamp(80px,9vw,150px)/.9 var(--d);letter-spacing:-.05em}
@@ -151,8 +150,23 @@ header nav a:hover{color:var(--tealD)}
 .tr span{flex:none;width:clamp(170px,18vw,250px);height:clamp(100px,10vw,136px);border-radius:22px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:22px;box-shadow:0 10px 30px rgba(11,15,14,.05);transition:transform .4s,box-shadow .4s}
 .tr span img{max-width:100%;max-height:100%;object-fit:contain}
 .tr span:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(11,15,14,.1)}
-.pt{margin-top:80px;text-align:center}.pt h3{font-size:clamp(24px,2.4vw,36px)}.pt ul{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.pt li{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 10px;font:600 clamp(16px,1.6vw,22px) var(--d)}
-@media(max-width:640px){.pt ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pt{margin-top:90px}
+.pt .box{position:relative;overflow:hidden;border-radius:40px;padding:clamp(34px,5vw,72px) clamp(18px,4vw,56px);background:radial-gradient(ellipse 60% 70% at 85% 0,rgba(19,181,160,.30),transparent 70%),radial-gradient(ellipse 50% 70% at 0 100%,rgba(30,155,233,.20),transparent 70%),linear-gradient(140deg,#0B1412,#0A201C);color:#fff;box-shadow:0 40px 90px rgba(8,60,50,.3)}
+.pt .ey{color:#4FE3C8}.pt .ey:before{background:#4FE3C8}
+.pt h3{font-size:clamp(34px,4.6vw,72px);line-height:1.35;margin-top:8px}.pt h3 span{color:#4FE3C8}
+.road{position:relative;height:2px;margin:34px 0 0;background:linear-gradient(90deg,transparent,rgba(79,227,200,.45),transparent)}
+.road i{position:absolute;top:-4px;right:0;width:10px;height:10px;border-radius:50%;background:#4FE3C8;box-shadow:0 0 18px 6px rgba(79,227,200,.45);animation:rd 6s ease-in-out infinite alternate}
+@keyframes rd{to{right:calc(100% - 10px)}}
+.pt ul{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pt li{position:relative;overflow:hidden;border-radius:26px;padding:26px 24px 28px;background:radial-gradient(240px circle at var(--mx,50%) var(--my,-40%),rgba(79,227,200,.16),transparent 65%),rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);transition:transform .4s,border-color .4s}
+.pt li:hover{transform:translateY(-8px);border-color:rgba(79,227,200,.55)}
+.pt em{position:absolute;left:22px;top:20px;font:600 13px var(--d);font-style:normal;color:rgba(255,255,255,.35)}
+.pt .ic{display:flex;width:58px;height:58px;border-radius:18px;align-items:center;justify-content:center;color:#04110f;background:linear-gradient(135deg,#4FE3C8,#13B5A0);box-shadow:0 14px 30px rgba(19,181,160,.35)}
+.pt .ic svg{width:28px;height:28px}
+.pt li b{display:block;margin-top:44px;text-align:right;font:800 clamp(19px,1.8vw,26px)/1.3 var(--d)}
+.pt li p{margin:8px 0 0;color:#A9BDB7;font-size:15px}
+@media(max-width:900px){.pt ul{grid-template-columns:repeat(2,minmax(0,1fr))}.pt .box{border-radius:28px}}
+@media(max-width:480px){.pt li{padding:20px 16px}.pt .ic{width:48px;height:48px;border-radius:15px}.pt li b{margin-top:22px;font-size:16px}.pt li p{font-size:13px}}
 @keyframes mq{to{transform:translateX(-50%)}}
 </style>
 <section class="sec" id="clients">
@@ -162,11 +176,15 @@ header nav a:hover{color:var(--tealD)}
 </div>
 <div class="mq" dir="ltr" style="margin-top:64px"><div class="tr" id="mqa"></div></div>
 <div class="mq r" dir="ltr"><div class="tr" id="mqb"></div></div>
-<div class="in pt"><h3 class="rv">شركاء النجاح</h3><ul dir="ltr"><li>WordPress</li><li>Facebook Business</li><li>cPanel &amp; WHM</li><li>name.com</li></ul></div>
+<div class="in pt"><div class="box">
+<span class="ey">الأدوات والمنصات</span><h3 class="rv">شركاء النجاح<span>.</span></h3>
+<div class="road" aria-hidden="true"><i></i></div>
+<ul><li><em>01</em><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 13h6M7 16h10"/></svg></span><b dir="ltr">WordPress</b><p>بناء المواقع وإدارة المحتوى</p></li><li><em>02</em><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l9 5V5L7 10H4zM19 9a4 4 0 0 1 0 6M7 14l1.5 5h2.5"/></svg></span><b dir="ltr">Facebook Business</b><p>إدارة الصفحات والإعلانات</p></li><li><em>03</em><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01M13 7.5h4M13 16.5h4"/></svg></span><b dir="ltr">cPanel &amp; WHM</b><p>إدارة الاستضافة والسيرفرات</p></li><li><em>04</em><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><b dir="ltr">name.com</b><p>تسجيل وإدارة الدومينات</p></li></ul>
+</div></div>
 </section>
 
 <style>
-#about{padding:160px 0 120px}
+#about{padding:80px 0 120px}
 #about .in{background:rgba(255,255,255,.82);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);border-radius:36px;padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(36px,5vw,72px);box-shadow:0 30px 80px rgba(11,15,14,.06)}
 .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
 .st div{border-top:2px solid var(--ink);padding-top:18px}
@@ -284,6 +302,7 @@ header nav a:hover{color:var(--tealD)}
  .dots{display:flex;gap:6px;margin-top:12px}.dots i{flex:1;height:4px;border-radius:4px;background:rgba(11,15,14,.12)}.dots i.on{background:var(--tealD)}
 }
 </style>
+<style>@media(max-width:640px),(max-aspect-ratio:9/10){#top .sub{padding-top:56px!important;padding-bottom:4px;bottom:16px!important;background:linear-gradient(rgba(243,245,244,0),rgba(243,245,244,.95) 30%,#F3F5F4)}}</style>
 <div id="lb2" role="dialog" aria-modal="true" aria-label="عرض العمل"><img id="lbi" alt=""><b id="lbt"></b><button class="mag" id="lbx">إغلاق ×</button></div>
 
 <script src="vendor/three.min.js"></script>
@@ -322,7 +341,7 @@ $('#tm').innerHTML = team.map(([f, n, r]) => `<figure><img src="img/team_${f}.jp
 const PH = () => innerWidth <= 640 || innerWidth / innerHeight < .9;
 // half the visible width at z=0, so left-hand scenes stay in the left column on any screen
 const VW = () => 2 * Math.tan(19 * Math.PI / 180) * C.position.z * C.aspect;
-const N = PH() ? 34 : 48, NL = clients.length;
+const N = PH() ? 63 : 112, NL = clients.length;
 const BG = new THREE.Color(0xF3F5F4);
 const R = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true });
 R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.setClearColor(BG, 0);
@@ -345,7 +364,8 @@ void main(){ vec2 uv = (vUv - .5) * uCover + .5; float s = uShift;
   c = mix(c, vec3(.78, .82, .81), uStroke * smoothstep(-.03, -.018, d));
   gl_FragColor = vec4(c, a * uOp); }`;
 const mkMat = (sz) => new THREE.ShaderMaterial({ uniforms: { uTex: { value: null }, uCover: { value: new THREE.Vector2(1, 1) }, uSize: { value: sz }, uShift: { value: 0 }, uDim: { value: 0 }, uReady: { value: 0 }, uBend: { value: 0 }, uOp: { value: 1 }, uStroke: { value: 0 }, uBg: { value: BG } }, vertexShader: vs, fragmentShader: fs, transparent: true, side: THREE.DoubleSide, depthWrite: true });
-const loader = new THREE.TextureLoader();
+const loader = new THREE.TextureLoader(), texCache = {};
+const texture = (f) => texCache[f] || (texCache[f] = new Promise((res) => loader.load(`img/${f}.webp`, res)));
 const cards = [];
 let loaded = 0;
 const coverTo = (U, t, a) => { const r = t.image.width / t.image.height; U.uCover.value.set(a > r ? 1 : a / r, a > r ? r / a : 1); };
@@ -353,7 +373,7 @@ for (let i = 0; i < N; i++) {
   const f = files[i % files.length], m = new THREE.Mesh(geo, mkMat(new THREE.Vector2(1, 1.3)));
   m.userData = { i, f, c: cat(+f), hov: 0, sv: null, rnd: [Math.random(), Math.random(), Math.random(), Math.random()] };
   S.add(m); cards.push(m);
-  loader.load(`img/${f}.webp`, (t) => { const U = m.material.uniforms; U.uTex.value = t; coverTo(U, t, 1 / 1.3); gsap.to(U.uReady, { value: 1, duration: 1 }); loaded++; });
+  texture(f).then((t) => { const U = m.material.uniforms; U.uTex.value = t; coverTo(U, t, 1 / 1.3); gsap.to(U.uReady, { value: 1, duration: 1 }); loaded++; });
 }
 // formations: position, rotation, scale, dim for card i at time t
 const e = new THREE.Euler(), q = new THREE.Quaternion(), tilt = new THREE.Quaternion(), mx4 = new THREE.Matrix4(), UP = new THREE.Vector3(0, 1, 0), O = new THREE.Vector3();
@@ -370,12 +390,22 @@ const svcTarget = (i, t, o) => {
   o.p.set((ph ? 0 : -VW() / 4) + ((inRow - 1) / 2 - col) * dx, (ph ? 1.45 : -.2) + ((rows - 1) / 2 - row) * dy + drift + Math.sin(t * .8 + r) * .04, (col - 1) * -.12);
   o.q.setFromEuler(e.set(0, ph ? 0 : .16, 0)); o.s = s; o.o = 1; o.d = 0; };
 const F = [
-  (i, t, o) => { // 0 ring
-    const ph = PH(), a = i / N * Math.PI * 2 + t * .1, r = ph ? 2.15 : Math.min(4.7, VW() * .35);
-    o.p.set(Math.sin(a) * r, Math.sin(a * 3 + t) * .08, Math.cos(a) * r);
-    tilt.setFromEuler(e.set(ph ? .78 : .4, 0, -.06)); o.p.applyQuaternion(tilt); o.p.y += cy0();
-    o.q.setFromEuler(e.set(0, a, 0)).premultiply(tilt); const front = (Math.cos(a) + 1) / 2;
-    o.s = ph ? .5 : .5 + front * .12; o.d = (1 - front) * .55; o.o = innerHeight < 720 && !ph ? .15 + front * .85 : .55 + front * .45; },
+  (i, t, o) => { // 0 the sea: a carpet of work rolling toward the viewer behind the headline
+    const ph = PH(), cols = ph ? 7 : 16, rows = Math.ceil(N / cols), sc = ph ? .7 : 1;
+    const col = i % cols, row = Math.floor(i / cols);
+    const u = (col - (cols - 1) / 2) * sc * 1.1, v = (row - 1.8) * sc * 1.42;
+    // three swells of different length and speed; their slopes tilt each card with the water
+    const p1 = u * .55 + v * .25 + t * .9, p2 = v * .85 - u * .2 + t * 1.15, p3 = (u + v) * 1.25 + t * 1.7;
+    let h = Math.sin(p1) * .34 + Math.sin(p2) * .3 + Math.sin(p3) * .07;
+    const du = Math.cos(p1) * .34 * .55 - Math.cos(p2) * .3 * .2 + Math.cos(p3) * .07 * 1.25;
+    const dv = Math.cos(p1) * .34 * .25 + Math.cos(p2) * .3 * .85 + Math.cos(p3) * .07 * 1.25;
+    const d2 = (u - wake.x) * (u - wake.x) + (v - wake.y) * (v - wake.y);
+    h += Math.exp(-d2 / 2.2) * .55 * wake.k; // the water lifts under the pointer
+    tilt.setFromEuler(e.set(SEA_A, 0, 0));
+    o.p.set(u, v, h).applyQuaternion(tilt); o.p.y += seaY();
+    o.q.setFromEuler(e.set(Math.atan(dv), -Math.atan(du), 0)).premultiply(tilt);
+    const depth = Math.min(1, Math.max(0, row / (rows - 1))); // 0 near, 1 far
+    o.s = sc; o.d = Math.max(0, depth - .25) * .8 - h * .12; o.o = 1 - Math.pow(depth, 1.6) * .85; },
   (i, t, o) => { // 1 services grid
     const v = cards[i].userData.sv; o.p.copy(v.p); o.q.copy(v.q); o.s = v.s; o.d = v.d; o.o = v.o; },
   (i, t, o) => { // 2 the work wall
@@ -398,8 +428,9 @@ const F = [
     o.q.setFromEuler(e.set(-.08, -x * .055, 0)); o.s = ph ? .56 : .86; o.d = 0; o.o = 1; }
 ];
 // intro: the ring blooms out from its own centre; every card already faces the way it will in the ring, so nothing flips
-const cy0 = () => (PH() ? .9 : innerHeight < 720 ? -.42 : .14);
-const SCAT = (i, o) => { F[0](i, time - 1.6, o); o.p.set(o.p.x * .06, cy0() + (o.p.y - cy0()) * .06, o.p.z * .06); o.s *= .35; o.d = 0; o.o = 1; };
+const SEA_A = -1.12, seaY = () => (PH() ? -2.05 : innerHeight < 720 ? -2.75 : -2.45);
+const wake = { x: 0, y: 0, k: 0 }, seaPlane = new THREE.Plane(), hit = new THREE.Vector3();
+const SCAT = (i, o) => { F[0](i, time - 1.6, o); o.p.y -= 3.2; o.p.z += .6; o.s *= .8; };
 const A = out(), B = out(), G = out();
 let f = 0, fT = 0, fPrev = 0, vel = 0, mx = innerWidth / 2, my = innerHeight / 2, hover = null, intro = RM ? 1 : 0;
 const resize = () => { R.setSize(innerWidth, innerHeight, false); C.aspect = innerWidth / innerHeight; C.position.z = PH() ? 11 : 11 * Math.max(1, Math.pow(1.55 / C.aspect, .75)); C.updateProjectionMatrix(); };
@@ -419,6 +450,12 @@ const tick = (_, dtm) => {
   C.position.y += (((my / innerHeight) - .5) * .6 - C.position.y) * .05;
   C.lookAt(0, 0, 0);
   const sp = Math.min(1, Math.abs(vel) * .35), ks = Math.min(1, dt * 6);
+  // where the pointer meets the water, in the carpet's own coordinates
+  const onSea = document.body.classList.contains('mouse') && !RM && f < .6;
+  if (onSea) { seaPlane.normal.set(0, Math.sin(-SEA_A), Math.cos(SEA_A)); seaPlane.constant = -seaPlane.normal.y * seaY();
+    nd.set(mx / innerWidth * 2 - 1, -(my / innerHeight) * 2 + 1); ray.setFromCamera(nd, C);
+    if (ray.ray.intersectPlane(seaPlane, hit)) { const vv = (hit.y - seaY()) * Math.cos(SEA_A) + hit.z * Math.sin(SEA_A); wake.x += (hit.x - wake.x) * .08; wake.y += (vv - wake.y) * .08; } }
+  wake.k += ((onSea ? 1 : 0) - wake.k) * .05;
   for (const m of cards) { const v = m.userData.sv || (m.userData.sv = out()), first = !v.set; svcTarget(m.userData.i, time, G); const a = first ? 1 : ks;
     v.p.lerp(G.p, a); v.q.slerp(G.q, a); v.s += (G.s - v.s) * a; v.o += (G.o - v.o) * a; v.d += (G.d - v.d) * a; v.set = true; }
   for (const m of cards) {
@@ -484,11 +521,13 @@ lis.forEach((l, i) => { const go = (e) => { if (e.target.closest('a') || l.class
   l.addEventListener('click', go); l.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(e); }); });
 ScrollTrigger.create({ trigger: '#services', start: 'top 40%', end: 'bottom 60%', onToggle: (t) => $('#bgn').classList.toggle('on', t.isActive) });
 
+$$('.pt li').forEach((l) => l.addEventListener('pointermove', (e) => { const r = l.getBoundingClientRect(); l.style.setProperty('--mx', e.clientX - r.left + 'px'); l.style.setProperty('--my', e.clientY - r.top + 'px'); }));
 const count = (el, n) => { const o = { v: 0 }; ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => gsap.to(o, { v: n, duration: RM ? .01 : 2, ease: 'power3.out', onUpdate: () => el.textContent = Math.round(o.v) }) }); };
 count($('#n1'), 450); count($('#n2'), 10); count($('#n3'), 25);
 if (!RM) {
   $$('.rv').forEach((h) => gsap.from(h, { opacity: 0, y: 40, duration: 1.1, ease: 'expo.out', clearProps: 'opacity,transform', scrollTrigger: { trigger: h, start: 'top 92%' } }));
   gsap.from('.mq', { x: (i) => i ? -120 : 120, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.mq', start: 'top 90%' } });
+  gsap.from('.pt li', { y: 60, opacity: 0, stagger: .09, duration: 1, ease: 'expo.out', clearProps: 'opacity,transform', scrollTrigger: { trigger: '.pt ul', start: 'top 90%' } });
   gsap.from('.vv div', { y: 50, opacity: 0, stagger: .05, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '.vv', start: 'top 92%' } });
   gsap.from('.tm figure', { y: 40, opacity: 0, stagger: .06, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '.tm', start: 'top 92%' } });
   gsap.from('#about .in', { y: 120, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '#about', start: 'top 85%' } });
