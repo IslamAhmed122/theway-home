@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Way Studio – الطريق إلى النجاح</title>
+<meta name="description" content="ذا واي للحلول الرقمية: الهوية البصرية، تطوير المواقع والتطبيقات، التسويق الرقمي، وإدارة الفعاليات.">
+<link rel="icon" href="../img/logo_dark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070C0B;--ink:#EEF4F2;--mute:#8A9A96;--teal:#13B5A0;--aqua:#4FE3C8;--line:rgba(238,244,242,.11);--card:linear-gradient(165deg,#111A18,#0B1110)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:Alexandria,system-ui,sans-serif}
+main,footer{overflow-x:clip}#logos{direction:ltr}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(18px,4.5vw,64px)}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+nav{position:fixed;z-index:20;inset:0 0 auto 0;height:86px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4.5vw,64px);background:linear-gradient(rgba(7,12,11,.92),rgba(7,12,11,0));transition:transform .45s cubic-bezier(.7,0,.2,1)}
+nav.hide{transform:translateY(-100%)}
+nav img{height:54px;width:auto}
+nav ul{display:flex;gap:40px;list-style:none;font-size:13.5px;color:#B9C8C4}nav ul a:hover{color:var(--aqua)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 24px;border-radius:8px;background:var(--teal);color:#03100D;font:600 14px Alexandria,sans-serif;border:0;cursor:pointer;position:relative;overflow:hidden;isolation:isolate}
+.btn:after{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .4s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover:after{transform:none}.btn.w{background:var(--ink)}.btn.w:after{background:var(--aqua)}
+#load{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center}
+#load svg{position:absolute;width:min(440px,76vw)}#load b{font:300 clamp(64px,10vw,110px)/1 Alexandria,system-ui,sans-serif;direction:ltr}
+/* hero */
+#hero{height:340vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#wall{position:absolute;inset:0;direction:ltr;opacity:0;--pw:clamp(230px,27vw,430px);--ph:calc(var(--pw) * .59);--g:clamp(14px,2.2vw,34px)}
+.row{position:absolute;left:50%;top:calc(50% - var(--ph) / 2);display:flex;gap:var(--g);width:max-content;transform:translateX(-50%);will-change:transform}
+.pill{width:var(--pw);height:var(--ph);border-radius:999px;overflow:hidden;flex:none;background:#101816}
+.pill img{width:100%;height:100%;object-fit:cover}.pill.core{visibility:hidden}
+#star{position:absolute;inset:0;z-index:3;background:radial-gradient(ellipse 75% 65% at 50% 52%,#0E5B4F,#0A2621 45%,#070C0B 80%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#brand{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none}
+#brand span{font:900 clamp(22px,3.4vw,54px)/1 Alexandria,system-ui,sans-serif;direction:ltr;letter-spacing:.04em;color:#fff}
+.n{position:absolute;z-index:4;will-change:transform,opacity}
+.note{font-size:13px;line-height:2.1;color:#CFE0DC;max-width:290px}
+.note.a{right:clamp(18px,4.5vw,64px);top:120px}.note.b{left:clamp(18px,4.5vw,64px);top:120px;text-align:left}
+#h1{inset-inline:0;bottom:clamp(24px,6vh,60px);text-align:center;padding:0 16px;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+#h1 h1{font-size:clamp(36px,6vw,92px);font-weight:900;line-height:1.35}
+#h1 h1 em{font-style:normal;color:var(--aqua);display:inline-block}
+#h1 p{font-size:clamp(14px,1.3vw,18px);color:#BFD0CC;line-height:1.9;max-width:46em;margin:6px auto 18px}
+#h1 .row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;text-shadow:none}
+/* marquee */
+#say{padding:clamp(70px,14vh,150px) 0;overflow:hidden;direction:ltr}
+.mq{display:flex;width:max-content;white-space:nowrap;font-size:clamp(64px,12vw,190px);font-weight:900;line-height:1.55;will-change:transform}
+.mq span{direction:rtl;padding:0 .25em}.mq span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px rgba(79,227,200,.65)}
+.mq i{font-style:normal;color:var(--teal);font-size:.5em;align-self:center}
+section.b{padding:clamp(70px,13vh,140px) 0;position:relative}
+.eye{display:flex;align-items:center;gap:10px;color:var(--aqua);font-size:13px;font-weight:600;margin-bottom:16px}
+.eye:before{content:"";width:8px;height:8px;border-radius:9px;background:var(--teal)}
+h2{font-size:clamp(34px,5vw,72px);font-weight:800;line-height:1.45}h2 small{display:block;font-size:inherit;color:#647571;font-weight:inherit}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(36px,6vh,64px)}
+.head p{max-width:30em;color:var(--mute);line-height:2;font-size:15px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--card);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,-40%),rgba(19,181,160,.2),transparent 65%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover:before{opacity:1}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.st{min-height:clamp(230px,44vh,400px);padding:30px 28px;display:flex;flex-direction:column}
+.st i{width:9px;height:9px;border-radius:9px;background:var(--teal)}
+.st b{font:300 clamp(56px,7vw,108px)/1.3 Alexandria,system-ui,sans-serif;direction:ltr;text-align:right;margin-top:auto}.st b sup{font-size:.3em;color:var(--aqua);vertical-align:top}
+.st h4{font-size:16px;margin-top:auto;padding-top:30px}.st p{font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.8}
+/* clients */
+.lrow{display:flex;gap:14px;width:max-content;direction:ltr;margin-top:14px;animation:run 46s linear infinite}
+.lrow.rev{animation-direction:reverse}.lrow:hover{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+.lg{width:230px;height:116px;border-radius:99px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.lg img{max-width:68%;max-height:72%}
+#clients{overflow:hidden}
+/* services */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sv{padding:clamp(26px,3.2vw,44px);min-height:350px;display:flex;flex-direction:column}
+.sv em{font-style:normal;color:var(--aqua);font-size:13px;direction:ltr;text-align:right}
+.sv h3{font-size:clamp(23px,2.5vw,34px);font-weight:800;line-height:1.5;margin:22px 0 8px;max-width:11em;position:relative}
+.sv p{color:var(--mute);font-size:14.5px;line-height:2;max-width:30em;position:relative}
+.sv ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:28px;position:relative}
+.sv li{border:1px solid rgba(238,244,242,.17);border-radius:99px;padding:7px 15px;font-size:12px;color:#C5D3D0}
+.sv .ph{position:absolute;left:-30px;top:26px;width:44%;aspect-ratio:1.7;border-radius:99px;object-fit:cover;opacity:.0;transform:translateX(-60px) rotate(-8deg);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.sv:hover .ph{opacity:1;transform:rotate(-8deg)}
+/* work */
+#wt{font-size:clamp(40px,8.6vw,136px);line-height:1.4;font-weight:900;margin-bottom:clamp(36px,7vh,70px)}#wt span{display:block;will-change:transform}#wt span+span{color:var(--teal)}
+.wk figure{border-radius:14px;overflow:hidden;height:clamp(280px,62vh,580px);position:relative;background:#101816}
+.wk figure img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.wk h3{font-size:clamp(19px,2vw,28px);font-weight:600;margin:18px 4px 4px;line-height:1.6}
+.wk p{font-size:12.5px;color:var(--aqua);margin:0 4px}
+.wk{margin-bottom:30px}
+.wk:hover figure img{filter:brightness(1.08)}
+#cur{position:fixed;left:0;top:0;width:92px;height:92px;margin:-46px;border-radius:50%;background:var(--teal);color:#03100D;font:600 13px Alexandria,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;z-index:30;pointer-events:none;transform:scale(0);transition:scale .25s;scale:1}
+/* method */
+#why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,7vw,110px);align-items:start}
+#why>div{position:sticky;top:130px}#why>div p{color:var(--mute);line-height:2.1;margin:22px 0 26px;font-size:15px}
+#why ol{list-style:none}#why li{display:flex;gap:clamp(18px,3vw,44px);border-bottom:1px solid var(--line);padding:38px 0;opacity:.28;transition:opacity .45s}
+#why li.on{opacity:1}#why li em{font-style:normal;font-size:28px;color:var(--aqua);direction:ltr}
+#why li h3{font-size:clamp(22px,2.4vw,32px);font-weight:800;margin-bottom:8px}#why li p{color:#B4C4C0;font-size:14.5px;line-height:2}
+/* team */
+#team{height:300vh}#team .pin{display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4vh,40px)}
+#trk{display:flex;gap:14px;width:max-content;padding:0 clamp(18px,4.5vw,64px);will-change:transform}
+.tm{width:clamp(250px,24vw,350px);padding:14px;flex:none}
+.tm img{width:100%;height:clamp(250px,44vh,400px);object-fit:cover;border-radius:10px;filter:saturate(.15);transition:filter .5s}.tm:hover img,.tm.on img{filter:none}
+.tm h3{font-size:17px;margin:16px 4px 4px;line-height:1.7}.tm p{font-size:12.5px;color:var(--aqua);margin:0 4px 4px}
+#bar{height:2px;background:var(--line);position:relative}#bar i{position:absolute;inset:0;background:var(--teal);transform-origin:right;transform:scaleX(0)}
+/* cta + contact */
+.cta{border-radius:22px;text-align:center;padding:clamp(60px,12vh,130px) 20px;background:radial-gradient(ellipse 90% 110% at 50% 115%,#4FE3C8,#13B5A0 30%,#0A4A40 62%,#0B1412 90%);overflow:hidden}
+.cta h2{font-size:clamp(34px,6vw,92px);line-height:1.45}.cta .row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+#contact .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(30px,6vw,90px)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+label{display:block;font-size:12.5px;color:var(--mute)}label.f{grid-column:1/-1}
+input,select,textarea{display:block;width:100%;background:transparent;border:0;border-bottom:1px solid rgba(238,244,242,.22);color:var(--ink);font:400 16px Alexandria,sans-serif;padding:12px 0;border-radius:0;transition:border-color .3s}
+input:focus,select:focus,textarea:focus{border-color:var(--aqua);outline:none}select option{background:#0B1110}textarea{resize:vertical;min-height:96px}
+.dir a{display:block;margin-top:14px;font-size:16px}.dir a:hover{color:var(--aqua)}
+footer{padding:80px 0 30px;border-top:1px solid var(--line);background:radial-gradient(ellipse 70% 60% at 50% 112%,rgba(19,181,160,.5),transparent 70%);overflow:hidden}
+.fg{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.fg p{color:var(--mute);line-height:2;font-size:14px;max-width:24em;margin-top:14px}
+.fg ul{list-style:none;font-size:13.5px;line-height:2.6;color:#B9C8C4}
+#big{direction:ltr;text-align:center;font-size:15.2vw;font-weight:900;line-height:1.15;white-space:nowrap;margin:40px 0 10px;background:linear-gradient(#DCEBE7,rgba(220,235,231,0) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.copy{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:960px){
+ nav ul{display:none}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.st{min-height:250px;padding:22px 18px}
+ .grid2,#why,#contact .g{grid-template-columns:minmax(0,1fr)}#why>div{position:static}
+ .note{display:none}
+}
+@media(max-width:560px){
+ nav img{height:42px}nav .btn{padding:10px 16px;font-size:12.5px}
+ #wall{--pw:66vw}
+ form{grid-template-columns:minmax(0,1fr)}
+ .sv{min-height:0}.sv .ph{display:none}
+ .lg{width:170px;height:88px}
+}
+@media(prefers-reduced-motion:reduce){
+ #hero,#team{height:auto}.pin{position:relative}#team .pin{height:auto;padding:80px 0}#trk{width:auto;overflow:auto}
+ .lrow{animation:none;flex-wrap:wrap;width:auto;transform:none}#why li{opacity:1}
+}
+</style>
+</head>
+<body>
+<div id="load" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="rgba(255,255,255,.08)" stroke-width=".3"/><circle id="arc" cx="50" cy="50" r="48" fill="none" stroke="#13B5A0" stroke-width=".9" stroke-dasharray="0 302" transform="rotate(-90 50 50)"/></svg><b id="num">0</b></div>
+<nav id="nav"><a href="#hero"><img src="logo.png" alt="The Way"></a><ul><li><a href="#clients">عملاؤنا</a></li><li><a href="#services">خدماتنا</a></li><li><a href="#work">أعمالنا</a></li><li><a href="#why-s">من نحن</a></li><li><a href="#team">فريق النجاح</a></li></ul><a class="btn" href="#contact">ابدأ مشروعك</a></nav>
+<div id="cur" aria-hidden="true">عرض</div>
+<main>
+<section id="hero"><div class="pin">
+ <div id="wall" aria-hidden="true"></div>
+ <div id="star"><canvas id="gl" aria-hidden="true"></canvas><div id="brand"><span>THE WAY</span></div></div>
+ <div class="note n a">ذا واي للحلول الرقمية<br>حلول تسويقية شاملة ومتكاملة</div>
+ <div class="note n b">الهوية · المواقع · التطبيقات<br>التسويق الرقمي · الفعاليات</div>
+ <div id="h1" class="n"><h1>الطريق إلى النجاح <em>نعمل بشغف.</em></h1><p>نحن شركة تعمل بشغف لتحقيق أهداف الشركات في العالم الرقمي، من خلال حلول تسويقية شاملة ومتكاملة.</p><div class="row2"><a class="btn" href="#work">شاهد أعمالنا</a><a class="btn w" href="#contact">ابدأ مشروعك</a></div></div>
+</div></section>
+
+<section id="say" aria-label="النجاح يبدأ بخطوة واحدة"><div class="mq" id="mq"></div></section>
+
+<section class="b" style="padding-top:0"><div class="wrap"><div class="stats" id="stats"></div></div></section>
+
+<section class="b" id="clients" style="padding-top:20px"><div class="wrap"><div class="eye">عملاؤنا</div><h2>علامات <small style="display:inline">وثقت في الطريق.</small></h2></div><div id="logos" style="margin-top:36px"></div></section>
+
+<section class="b" id="services"><div class="wrap"><div class="head"><div><div class="eye">ماذا نقدم</div><h2>ست خدمات.<small>وطريق واحد للنجاح.</small></h2></div><a class="btn w" href="#contact">اطلب خدمة</a></div><div class="grid2" id="svg"></div></div></section>
+
+<section class="b" id="work"><div class="wrap"><div class="eye">أعمالنا</div><h2 id="wt"><span>نساعدك على صناعة</span><span>علامة قوية.</span></h2><div class="grid2" id="works"></div></div></section>
+
+<section class="b" id="why-s"><div class="wrap" id="why"><div><div class="eye">لماذا تختارنا؟</div><h2>الإتقان<small>عملة نادرة.</small></h2><p>لكننا سعينا لتحقيق الكمال والتميز من خلال فريق من الخبراء ذوي خبرة واسعة في جميع جوانب التسويق الرقمي، وخدمات عالية الجودة تفتح معًا عالمًا من التألق والنجاح.</p><a class="btn" href="#contact">تواصل معنا</a></div><ol id="steps"></ol></div></section>
+
+<section id="team"><div class="pin"><div class="wrap" style="width:100%"><div class="eye">من نحن</div><h2>فريق <small style="display:inline">النجاح.</small></h2></div><div id="trk"></div><div class="wrap" style="width:100%"><div id="bar"><i></i></div></div></div></section>
+
+<section class="b"><div class="wrap"><div class="cta"><h2>خطوتك الكبيرة القادمة<br>تبدأ هنا.</h2><div class="row2"><a class="btn w" href="#contact">ابدأ مشروعك</a><a class="btn w" dir="ltr" href="tel:+966570896180">+966 57 089 6180</a></div></div></div></section>
+
+<section class="b" id="contact"><div class="wrap g">
+ <div class="dir"><div class="eye">تواصل معنا</div><h2>حدثنا عن<small>مشروعك.</small></h2><a href="mailto:info@theway.sa">info@theway.sa</a><a href="tel:+966570896180" dir="ltr" style="text-align:right">+966 57 089 6180</a></div>
+ <form id="form"><label>الاسم<input name="n" required autocomplete="name"></label><label>رقم الجوال<input name="p" type="tel" required autocomplete="tel" dir="ltr" style="text-align:right"></label><label class="f">الخدمة<select name="s" id="sel"></select></label><label class="f">تفاصيل المشروع<textarea name="m"></textarea></label><div><button class="btn" type="submit">أرسل الطلب بالبريد</button></div></form>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="fg"><div><img src="logo.png" alt="The Way" style="height:60px;width:auto"><p>نعمل بشغف لتحقيق أهداف الشركات في العالم الرقمي.</p></div>
+<ul><li><a href="#services">خدماتنا</a></li><li><a href="#work">أعمالنا</a></li><li><a href="#why-s">من نحن</a></li><li><a href="#team">فريق النجاح</a></li></ul>
+<ul dir="ltr"><li><a href="https://www.linkedin.com/company/the-way-event-management-marketing-solutions/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://instagram.com/thewayconnect" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://t.snapchat.com/bwOk9nOy" target="_blank" rel="noopener">Snapchat</a></li><li><a href="https://www.tiktok.com/@thewayconnect" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+<div id="big">THE WAY</div><div class="copy"><span>© 2026 ذا واي</span><a href="#hero">للأعلى ↑</a></div></div></footer>
+
+<script src="../vendor/three.min.js"></script><script src="../vendor/gsap.min.js"></script><script src="../vendor/ScrollTrigger.min.js"></script><script src="../vendor/lenis.min.js"></script>
+<script>
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl = (v) => Math.min(1, Math.max(0, v)), ez = (v) => v * v * (3 - 2 * v), lerp = (a, b, t) => a + (b - a) * t;
+const im = (n) => `../img/${n}.webp`;
+
+// ---- content ----
+const rows = [['00', '22', '42', '19', '06'], ['36', '05', null, '43', '15'], ['07', '37', '45', '18', '34']];
+$('#wall').innerHTML = rows.map((r) => `<div class="row">${r.map((n) => n ? `<div class="pill"><img src="${im(n)}" alt=""></div>` : '<div class="pill core"></div>').join('')}</div>`).join('');
+const words = ['النجاح يبدأ بخطوة واحدة', 'نعمل بشغف'];
+$('#mq').innerHTML = [0, 1, 2].map(() => words.map((w) => `<span>${w}</span><i>◆</i>`).join('')).join('');
+$('#stats').innerHTML = [[450, '+', 'مشروع منجز', 'من الهوية حتى الإطلاق'], [10, '', 'سنوات من الخبرة', 'في التسويق الرقمي وبناء العلامات'], [25, '+', 'جائزة', 'تقديرًا لجودة العمل'], [6, '', 'خدمات متكاملة', 'تحت سقف واحد']]
+  .map(([n, s, t, d]) => `<div class="card st"><i></i><b><span data-n="${n}">${n}</span><sup>${s}</sup></b><h4>${t}</h4><p>${d}</p></div>`).join('');
+const lg = (a) => [...a, ...a].map((n) => `<div class="lg"><img src="../img/c${n}.png" alt="" loading="lazy"></div>`).join('');
+$('#logos').innerHTML = `<div class="lrow">${lg(['00', '02', '03', '04', '05', '06', '07', '08', '09', '10'])}</div><div class="lrow rev">${lg(['11', '12', '14', '24', '33', '42', '43', '45', '47', '49'])}</div>`;
+const services = [
+  ['الهوية البصرية الكاملة', 'نبني شكل علامتك من التصميم حتى الصوت.', ['تصميم جرافيك', 'تصميم 2D / 3D', 'نمذجة ثلاثية الأبعاد', 'موشن جرافيك', 'تعليق صوتي'], '05'],
+  ['تطوير المواقع', 'تصميم وتطوير المواقع الإلكترونية والمتاجر الإلكترونية.', ['مواقع إلكترونية', 'متاجر إلكترونية'], '06'],
+  ['تصميم وبرمجة التطبيقات', 'تطبيقات مميزة ومتوافقة مع الجوال لتجربة استخدام راقية.', ['تطبيقات الجوال', 'تجربة المستخدم'], '14'],
+  ['إدارة منصات التواصل', 'تحسين محركات البحث (SEO) وكتابة المحتوى.', ['تحسين محركات البحث', 'كتابة المحتوى'], '19'],
+  ['التسويق الرقمي', 'إدارة الحملات المدفوعة وتسويق المحتوى والإنتاج.', ['الحملات المدفوعة', 'التصوير والإنتاج', 'التسويق بالبريد', 'الهدايا الترويجية', 'الإعلانات والطباعة', 'بناء الأجنحة'], '22'],
+  ['استراتيجية العلامة', 'إدارة الفعاليات والمناسبات والمؤتمرات.', ['الفعاليات', 'المناسبات', 'المؤتمرات'], '42']];
+$('#svg').innerHTML = services.map(([t, d, tags, p], i) => `<article class="card sv"><img class="ph" src="${im(p)}" alt="" loading="lazy"><em>0${i + 1}</em><h3>${t}</h3><p>${d}</p><ul>${tags.map((x) => `<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('#sel').innerHTML = services.map((s) => `<option>${s[0]}</option>`).join('');
+$('#works').innerHTML = [['06', 'هوية JIWAR', 'الهوية البصرية'], ['42', 'جناح معرض', 'المعارض والفعاليات'], ['35', 'تصوير مجوهرات', 'التصوير والإنتاج'], ['22', 'تصوير مطاعم', 'التصوير والإنتاج'], ['05', 'هوية HOLOLY', 'الهوية البصرية'], ['19', 'حملة منتجات رياضية', 'السوشيال ميديا']]
+  .map(([n, t, k]) => `<article class="wk"><figure><img src="${im(n)}" alt="${t}" loading="lazy"></figure><h3>${t}</h3><p>${k}</p></article>`).join('');
+$('#steps').innerHTML = [['رؤيتنا', 'أن نكون الشركة الأولى في منطقة الخليج العربي ونصل إلى السوق العالمي، دون التقليل من القدرات العربية.'], ['رسالتنا', 'تحقيق النجاح والتطور للشركات، بفريق عربي مبدع ومحترف قادر على الوصول العالمي.'], ['قيمنا', 'الجودة والتميز، والنزاهة وأخلاقيات العمل، وعلاقات طويلة ومستدامة مع عملائنا وشركائنا.'], ['أهدافنا', 'مساعدة عملائنا على تحقيق أهدافهم وزيادة أرباحهم، وبناء علامة قوية، وزيادة زيارات مواقعهم.']]
+  .map(([t, d], i) => `<li><em>0${i + 1}</em><div><h3>${t}</h3><p>${d}</p></div></li>`).join('');
+$('#trk').innerHTML = [['khaled', 'أ. خالد سليمان التخيم', 'رئيس مجلس إدارة المجموعة'], ['haroon', 'هارون سليمان التخيم', 'نائب رئيس مجلس الإدارة'], ['ehab', 'د. إيهاب أبو الشامات', 'مستشار أعمال المجموعة'], ['hanadi', 'هنادي أحمد', 'مديرة تطوير الأعمال'], ['bader', 'بدر ناصر التخيم', 'مدير مشاريع'], ['omar', 'عمر خالد العمر', 'مدير العلاقات العامة']]
+  .map(([f, n, r]) => `<article class="card tm"><img src="../img/team_${f}.jpg" alt="${n}" loading="lazy"><h3>${n}</h3><p>${r}</p></article>`).join('');
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); const d = new FormData(e.target);
+  location.href = `mailto:info@theway.sa?subject=${encodeURIComponent('طلب مشروع: ' + d.get('s'))}&body=${encodeURIComponent(`الاسم: ${d.get('n')}\nالجوال: ${d.get('p')}\n\n${d.get('m')}`)}`; });
+$$('.card').forEach((c) => c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); }));
+
+// ---- 3D mark: the folded W of the logo ----
+let R = null, S, C, mark, shards = [], mx = 0, my = 0, A = 0, intro = RM ? 1 : 0;
+try {
+  R = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true });
+  R.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  S = new THREE.Scene(); C = new THREE.PerspectiveCamera(36, 1, .1, 100);
+  S.add(new THREE.HemisphereLight(0xdffff8, 0x0b4a40, 1.2));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.25); sun.position.set(-3, 5, 6); S.add(sun);
+  const rim = new THREE.PointLight(0x4fe3c8, 1.4, 30); rim.position.set(5, -2, 3); S.add(rim);
+  mark = new THREE.Group(); S.add(mark);
+  const pts = [[-3.1, 1.35], [-1.55, -1.05], [0, .75], [1.55, -1.05], [3.1, 1.35]];
+  const cols = [0x0d9584, 0x6ff0d9, 0x13b5a0, 0xa8fbeb];
+  for (let i = 0; i < 4; i++) {
+    const a = new THREE.Vector2(...pts[i]), b = new THREE.Vector2(...pts[i + 1]), h = .62;
+    const sh = new THREE.Shape([new THREE.Vector2(a.x, a.y + h), new THREE.Vector2(b.x, b.y + h), new THREE.Vector2(b.x, b.y - h), new THREE.Vector2(a.x, a.y - h)]);
+    const g = new THREE.ExtrudeGeometry(sh, { depth: .55, bevelEnabled: true, bevelSize: .05, bevelThickness: .08, bevelSegments: 4 });
+    const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ color: cols[i], roughness: .28, metalness: .35, clearcoat: 1, clearcoatRoughness: .15, transparent: true, emissive: cols[i], emissiveIntensity: .16 }));
+    m.position.z = i % 2 ? .28 : -.28; m.userData = { z: m.position.z, i }; mark.add(m);
+  }
+  const sg = new THREE.OctahedronGeometry(.16, 0);
+  for (let i = 0; i < 42; i++) {
+    const m = new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ color: cols[i % 4], roughness: .3, metalness: .4, transparent: true, opacity: .75 }));
+    const r = 3.6 + (i * 37 % 100) / 100 * 4, t = i * 2.399;
+    m.userData = { r, t, y: ((i * 61 % 100) / 100 - .5) * 6, s: .35 + (i * 17 % 100) / 100 };
+    m.scale.set(m.userData.s * .6, m.userData.s * 1.6, m.userData.s * .6); S.add(m); shards.push(m);
+  }
+} catch (e) { $('#gl').style.display = 'none'; }
+const size = () => { if (!R) return; const w = innerWidth, h = $('#hero .pin').clientHeight; R.setSize(w, h, false); C.aspect = w / h; C.position.z = 10.5 * Math.max(1, 1.25 / C.aspect); C.updateProjectionMatrix(); };
+size(); addEventListener('resize', size);
+addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+gsap.ticker.add((t) => {
+  if (!R || scrollY > $('#hero').offsetHeight) return;
+  const i = ez(intro), ph = innerWidth < innerHeight;
+  const half = Math.tan(18 * Math.PI / 180) * C.position.z;
+  // inside the pill the mark is small and centred; full screen it sits above the headline
+  mark.position.y = lerp(half * (ph ? .28 : .36), 0, A);
+  mark.scale.setScalar(lerp(ph ? .84 : .74, .5, A) * lerp(.4, 1, i));
+  mark.rotation.y = (RM ? 0 : Math.sin(t * .5) * .32) + mx * .5 + (1 - i) * 3.2 + A * Math.PI * 2;
+  mark.rotation.x = my * .25 - .06;
+  mark.children.forEach((m) => { m.position.z = m.userData.z * (1 + Math.sin(t * 1.3 + m.userData.i) * .35); m.position.y = (1 - i) * (m.userData.i % 2 ? 4 : -4); });
+  shards.forEach((m) => { const u = m.userData, a = u.t + t * .09; m.position.set(Math.cos(a) * u.r * lerp(1, .5, A), (u.y + Math.sin(t * .6 + u.t) * .25) * lerp(1, .4, A), Math.sin(a) * 2.2 - 2); m.rotation.set(t * .3 + u.t, t * .2, .4); m.material.opacity = .7 * i * (1 - A * .7); });
+  R.render(S, C);
+});
+
+// ---- scroll choreography ----
+const nav = $('#nav'); let lastY = 0, lenis = null;
+function hero() {
+  const W = innerWidth, H = $('#hero .pin').clientHeight, p = scrollY / H;
+  A = ez(cl(p / .75));
+  const pill = $('#wall .pill'), pw = pill.offsetWidth, ph = pill.offsetHeight;
+  const x = (W - lerp(W, pw, A)) / 2, y = (H - lerp(H, ph, A)) / 2;
+  $('#star').style.clipPath = `inset(${y}px ${x}px ${y}px ${x}px round ${A * ph / 2}px)`;
+  const b = ez(cl((p - 1.5) / .45));
+  $('#brand').style.opacity = b; $('#brand').style.background = `rgba(19,181,160,${b})`; $('#gl').style.opacity = 1 - b;
+  const o = 1 - cl(p / .3);
+  $$('.n').forEach((e) => { e.style.opacity = o; e.style.transform = `translateY(${(o - 1) * 50}px)`; e.style.visibility = o ? 'visible' : 'hidden'; });
+  const w = $('#wall'); w.style.opacity = cl(A * 1.5 - .35); w.style.transform = `scale(${lerp(1.3, 1, A)})`;
+  const m = cl((p - .3) / 2.1) - .4, step = ph + parseFloat(getComputedStyle($('#wall .row')).columnGap);
+  $$('#wall .row').forEach((r, i) => { r.style.transform = `translate(calc(-50% + ${i === 1 ? 0 : (i ? 1 : -1) * m * W * .42}px), ${(i - 1) * step}px)`; });
+  const side = ez(cl((p - .75) / 1.5)) * W * .045;
+  [...$$('#wall .row')[1].children].forEach((e, i) => { if (i !== 2) e.style.transform = `translateX(${(i < 2 ? -1 : 1) * side}px)`; });
+}
+if (!RM) {
+  gsap.registerPlugin(ScrollTrigger);
+  lenis = new Lenis({ lerp: .085 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000));
+  const onScroll = () => { const y = scrollY; if (y < $('#hero').offsetHeight) hero(); nav.classList.toggle('hide', y > lastY && y > innerHeight * 3); lastY = y; };
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', hero); hero();
+  const mq = $('#mq');
+  gsap.fromTo(mq, { x: () => innerWidth - mq.offsetWidth }, { x: 0, ease: 'none', scrollTrigger: { trigger: '#say', start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } });
+  const rise = (sel, stagger = .09) => { gsap.set(sel, { y: 90, opacity: 0 }); ScrollTrigger.batch(sel, { start: 'top 92%', once: true, onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger, clearProps: 'transform,opacity' }) }); };
+  rise('.st'); rise('.sv'); rise('.wk'); rise('.head, .cta, #contact .g>*');
+  $$('[data-n]').forEach((el) => { const o = { v: 0 }; ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => gsap.fromTo(o, { v: 0 }, { v: +el.dataset.n, duration: 1.8, ease: 'power3.out', onUpdate: () => el.textContent = Math.round(o.v) }) }); });
+  $$('h2:not(#wt)').forEach((h) => gsap.from(h, { x: 120, opacity: 0, duration: 1.3, ease: 'expo.out', clearProps: 'all', scrollTrigger: { trigger: h, start: 'top 90%' } }));
+  $$('#wt span').forEach((s, i) => gsap.fromTo(s, { x: i ? -260 : 260 }, { x: 0, ease: 'none', scrollTrigger: { trigger: '#wt', start: 'top bottom', end: 'top 30%', scrub: true } }));
+  $$('.wk figure img').forEach((i) => gsap.fromTo(i, { yPercent: -15 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: i.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  $$('#why li').forEach((l) => ScrollTrigger.create({ trigger: l, start: 'top 70%', end: 'bottom 35%', toggleClass: 'on' }));
+  const trk = $('#trk'), bar = $('#bar i');
+  ScrollTrigger.create({ trigger: '#team', start: 'top top', end: 'bottom bottom', onUpdate: (s) => { const p = cl((s.progress - .05) / .9); trk.style.transform = `translate3d(${p * Math.max(0, trk.offsetWidth - innerWidth)}px,0,0)`; bar.style.transform = `scaleX(${p})`; } });
+  if (matchMedia('(hover: hover)').matches) {
+    const cur = $('#cur'), qx = gsap.quickTo(cur, 'x', { duration: .25 }), qy = gsap.quickTo(cur, 'y', { duration: .25 });
+    addEventListener('pointermove', (e) => { qx(e.clientX); qy(e.clientY); });
+    $$('.wk figure').forEach((f) => { f.addEventListener('pointerenter', () => gsap.to(cur, { scale: 1, duration: .3 })); f.addEventListener('pointerleave', () => gsap.to(cur, { scale: 0, duration: .3 })); });
+  }
+}
+$$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { const t = $(a.getAttribute('href')); if (!t) return; e.preventDefault(); lenis ? lenis.scrollTo(t, { duration: 1.6 }) : t.scrollIntoView(); }));
+
+// ---- loader ----
+const done = () => { const l = $('#load'); if (RM) { l.remove(); return; }
+  const o = { v: 0 };
+  gsap.timeline().to(o, { v: 1, duration: 1.5, ease: 'power2.inOut', onUpdate: () => { $('#num').textContent = Math.round(o.v * 100); $('#arc').setAttribute('stroke-dasharray', o.v * 302 + ' 302'); } })
+    .to(l, { opacity: 0, duration: .5, onComplete: () => l.remove() })
+    .to({ v: 0 }, { v: 1, duration: 2.2, ease: 'power3.out', onUpdate: function () { intro = this.targets()[0].v; } }, '-=.4')
+    .from('#h1 > *', { y: 60, opacity: 0, stagger: .1, duration: 1.1, ease: 'expo.out' }, '<.2');
+};
+if (document.readyState === 'complete') done(); else addEventListener('load', () => { done(); window.ScrollTrigger && ScrollTrigger.refresh(); });
+</script>
+</body>
+</html>
