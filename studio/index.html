@@ -291,7 +291,7 @@ function hero() {
 if (!RM) {
   gsap.registerPlugin(ScrollTrigger);
   lenis = new Lenis({ lerp: .085 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000));
-  const onScroll = () => { const y = scrollY; nav.classList.toggle('solid', y > innerHeight * .25); if (y < $('#hero').offsetHeight + innerHeight) hero(); nav.classList.toggle('hide', (y > innerHeight * .3 && y < innerHeight * 3) || (y > lastY && y >= innerHeight * 3)); lastY = y; };
+  const onScroll = () => { const y = scrollY; nav.classList.toggle('solid', y > innerHeight * .25); if (y < $('#hero').offsetHeight + innerHeight) hero(); const d = y - lastY; if (y < 40) { nav.classList.remove('hide'); lastY = y; } else if (Math.abs(d) > 4) { nav.classList.toggle('hide', d > 0); lastY = y; } };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', hero); hero();
   const rise = (sel, stagger = .09) => { gsap.set(sel, { y: 90, opacity: 0 }); ScrollTrigger.batch(sel, { start: 'top 92%', once: true, onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger, clearProps: 'transform,opacity' }) }); };
   rise('.st'); rise('.sv'); rise('.wk'); rise('.head, .cta, #contact .g>*');
