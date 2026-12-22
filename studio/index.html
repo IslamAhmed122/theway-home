@@ -34,7 +34,7 @@ nav ul{display:flex;gap:40px;list-style:none;font-size:13.5px;color:#B9C8C4}nav 
 #glow{position:absolute;left:50%;top:50%;width:var(--gw,400px);height:var(--gh,240px);margin:calc(var(--gh,240px) / -2) 0 0 calc(var(--gw,400px) / -2);border-radius:999px;box-shadow:0 30px 140px 20px rgba(19,181,160,.55);opacity:0;z-index:2}
 #after{position:relative;z-index:6;margin-top:-75vh;padding-top:0}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#wall{z-index:2;position:absolute;inset:0;direction:ltr;opacity:0;--pw:clamp(230px,27vw,430px);--ph:calc(var(--pw) * .59);--g:clamp(14px,2.2vw,34px)}
+#wall{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);z-index:2;position:absolute;inset:0;direction:ltr;opacity:0;--pw:min(27vw, calc((100svh - 2 * var(--g) - 56px) / 1.77));--ph:calc(var(--pw) * .59);--g:clamp(14px,2.2vw,34px)}
 .row{position:absolute;left:50%;top:calc(50% - var(--ph) / 2);display:flex;gap:var(--g);width:max-content;transform:translateX(-50%);will-change:transform}
 .pill{width:var(--pw);height:var(--ph);border-radius:999px;overflow:hidden;flex:none;background:#101816}
 .pill img{width:100%;height:100%;object-fit:cover}.pill.core{visibility:hidden}
@@ -130,7 +130,7 @@ footer{padding:80px 0 30px;border-top:1px solid var(--line);background:radial-gr
 }
 @media(max-width:560px){
  nav img{height:42px}nav .btn{padding:10px 16px;font-size:12.5px}
- #wall{--pw:66vw}
+ #wall{--pw:min(66vw, calc((100svh - 2 * var(--g) - 56px) / 1.77))}
  form{grid-template-columns:minmax(0,1fr)}
  .sv{min-height:0}.sv .ph{display:none}
  .lg{width:170px;height:88px}
@@ -252,7 +252,9 @@ gsap.ticker.add((t) => {
   const half = Math.tan(18 * Math.PI / 180) * C.position.z;
   // inside the pill the mark is small and centred; full screen it sits above the headline
   mark.position.y = lerp(half * (ph ? .28 : .36), 0, A);
-  mark.scale.setScalar(lerp(ph ? .84 : .74, .5, A) * lerp(.4, 1, i));
+  const pl = $('#wall .pill'), u = 2 * half / $('#hero .pin').clientHeight;
+  const fit = Math.min(pl.offsetHeight * u * .6 / 3.7, pl.offsetWidth * u * .6 / 6.4);
+  mark.scale.setScalar(lerp(ph ? .84 : .74, fit, A) * lerp(.4, 1, i));
   mark.rotation.y = (RM ? 0 : Math.sin(t * .5) * .32) + mx * .5 + (1 - i) * 3.2 + A * Math.PI * 2;
   mark.rotation.x = my * .25 - .06;
   mark.children.forEach((m) => { m.position.z = m.userData.z * (1 + Math.sin(t * 1.3 + m.userData.i) * .35); m.position.y = (1 - i) * (m.userData.i % 2 ? 4 : -4); });
@@ -289,7 +291,7 @@ function hero() {
 if (!RM) {
   gsap.registerPlugin(ScrollTrigger);
   lenis = new Lenis({ lerp: .085 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000));
-  const onScroll = () => { const y = scrollY; nav.classList.toggle('solid', y > innerHeight * .25); if (y < $('#hero').offsetHeight + innerHeight) hero(); nav.classList.toggle('hide', y > lastY && y > innerHeight * 3); lastY = y; };
+  const onScroll = () => { const y = scrollY; nav.classList.toggle('solid', y > innerHeight * .25); if (y < $('#hero').offsetHeight + innerHeight) hero(); nav.classList.toggle('hide', (y > innerHeight * .3 && y < innerHeight * 3) || (y > lastY && y >= innerHeight * 3)); lastY = y; };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', hero); hero();
   const rise = (sel, stagger = .09) => { gsap.set(sel, { y: 90, opacity: 0 }); ScrollTrigger.batch(sel, { start: 'top 92%', once: true, onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', stagger, clearProps: 'transform,opacity' }) }); };
   rise('.st'); rise('.sv'); rise('.wk'); rise('.head, .cta, #contact .g>*');
